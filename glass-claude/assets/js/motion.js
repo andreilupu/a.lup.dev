@@ -30,9 +30,13 @@ function startAurora() {
 		width: Math.ceil( window.innerWidth / 4 ),
 		height: Math.ceil( window.innerHeight / 4 ),
 	} );
+	// The page background as the theme defines it. Read through the canvas,
+	// which has no colour transition: the body's own colour is still easing
+	// when the theme has just been switched.
+	canvas.style.color = 'var(--glass-bg)';
 	const theme = () => ( {
 		dark: root.getAttribute( 'data-theme' ) === 'dark',
-		base: getComputedStyle( document.body ).backgroundColor.match( /[\d.]+/g ).slice( 0, 3 ).map( ( v ) => v / 255 ),
+		base: getComputedStyle( canvas ).color.match( /[\d.]+/g ).slice( 0, 3 ).map( ( v ) => v / 255 ),
 	} );
 
 	// Same folder and cache-busting query as this module.
@@ -52,8 +56,8 @@ function startAurora() {
 
 		window.addEventListener( 'resize', () => worker.postMessage( size() ), { passive: true } );
 		document.addEventListener( 'visibilitychange', () => worker.postMessage( { visible: ! document.hidden } ) );
-		// The body colour eases over 0.3s on a theme switch; read it after that.
-		new MutationObserver( () => setTimeout( () => worker.postMessage( theme() ), 350 ) )
+		// The worker cross-fades to the new colours.
+		new MutationObserver( () => worker.postMessage( theme() ) )
 			.observe( root, { attributes: true, attributeFilter: [ 'data-theme' ] } );
 
 		if ( ! finePointer || reducedMotion ) {

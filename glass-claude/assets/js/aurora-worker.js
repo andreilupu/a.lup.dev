@@ -121,20 +121,57 @@ function resize( width, height ) {
 	gl.uniform2f( uniforms.uSize, width, height );
 }
 
+// The palette for a theme. The colours cross-fade when the theme is switched,
+// at the pace the rest of the page changes colour (0.3s in custom.css).
+const FADE = 300;
+let palette = null;
+let fade = null;
+
+function paletteFor( base, dark ) {
+	return dark
+		? { base, a: [ 0.2, 0.75, 0.9 ], b: [ 0.62, 0.2, 0.85 ], strength: 0.42 }
+		: { base, a: [ 0.45, 0.85, 1.0 ], b: [ 0.85, 0.6, 1.0 ], strength: 0.5 };
+}
+
+function applyPalette( p ) {
+	palette = p;
+	gl.uniform3f( uniforms.uBase, p.base[ 0 ], p.base[ 1 ], p.base[ 2 ] );
+	gl.uniform3f( uniforms.uColorA, p.a[ 0 ], p.a[ 1 ], p.a[ 2 ] );
+	gl.uniform3f( uniforms.uColorB, p.b[ 0 ], p.b[ 1 ], p.b[ 2 ] );
+	gl.uniform1f( uniforms.uStrength, p.strength );
+}
+
 function setTheme( base, dark ) {
-	gl.uniform3f( uniforms.uBase, base[ 0 ], base[ 1 ], base[ 2 ] );
-	if ( dark ) {
-		gl.uniform3f( uniforms.uColorA, 0.2, 0.75, 0.9 );
-		gl.uniform3f( uniforms.uColorB, 0.62, 0.2, 0.85 );
-		gl.uniform1f( uniforms.uStrength, 0.42 );
-	} else {
-		gl.uniform3f( uniforms.uColorA, 0.45, 0.85, 1.0 );
-		gl.uniform3f( uniforms.uColorB, 0.85, 0.6, 1.0 );
-		gl.uniform1f( uniforms.uStrength, 0.5 );
+	const to = paletteFor( base, dark );
+	if ( ! palette || still ) {
+		applyPalette( to );
+		return;
+	}
+	fade = { from: palette, to, start: null };
+}
+
+function stepFade( now ) {
+	fade.start ??= now;
+	const t = Math.min( 1, ( now - fade.start ) / FADE );
+	const eased = t * t * ( 3 - 2 * t );
+	const mix = ( from, to ) => from + ( to - from ) * eased;
+	const mix3 = ( from, to ) => from.map( ( v, i ) => mix( v, to[ i ] ) );
+	const { from, to } = fade;
+	applyPalette( {
+		base: mix3( from.base, to.base ),
+		a: mix3( from.a, to.a ),
+		b: mix3( from.b, to.b ),
+		strength: mix( from.strength, to.strength ),
+	} );
+	if ( t === 1 ) {
+		fade = null;
 	}
 }
 
 function frame( now ) {
+	if ( fade ) {
+		stepFade( now );
+	}
 	pointer[ 0 ] += ( target[ 0 ] - pointer[ 0 ] ) * 0.04;
 	pointer[ 1 ] += ( target[ 1 ] - pointer[ 1 ] ) * 0.04;
 	gl.uniform1f( uniforms.uTime, now / 1000 );
