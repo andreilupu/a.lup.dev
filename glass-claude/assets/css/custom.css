@@ -1255,11 +1255,20 @@ body.no-feature-image .single-post-image {
 	line-height: 1.8;
 }
 
-/* Light mode only: a soft white backdrop behind the article text, so the
-   background glow does not run under the words. */
-html[data-theme="light"] .single-post-main .entry-content {
-	background-color: rgba(255, 255, 255, 0.5);
-	box-shadow: 0 0 50px 31px rgba(255, 255, 255, 0.5);
+/* A soft veil behind the article text, so the background glow does not run
+   under the words. The shadow has the veil's colour and no offset: it feathers
+   the edges so the veil reads as a haze, not a box. */
+.single-post-main .entry-content,
+.page-main .entry-content {
+	--glass-veil: color-mix(in srgb, var(--glass-bg) 62%, transparent);
+	background-color: var(--glass-veil);
+	box-shadow: 0 0 50px 31px var(--glass-veil);
+	transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+html[data-theme="light"] .single-post-main .entry-content,
+html[data-theme="light"] .page-main .entry-content {
+	--glass-veil: rgba(255, 255, 255, 0.5);
 }
 
 .single-post-main .wp-block-post-content h2 {
