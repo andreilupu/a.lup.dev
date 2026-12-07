@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-surface": "#ecedf6",
+                  "surface-variant": "#22262f",
+                  "surface-dim": "#0b0e14",
+                  "error-container": "#a70138",
+                  "surface-container": "#161a21",
+                  "on-tertiary": "#270069",
+                  "outline": "#73757d",
+                  "on-secondary-container": "#fff5fa",
+                  "on-secondary-fixed-variant": "#8b00a3",
+                  "surface-container-high": "#1c2028",
+                  "surface-bright": "#282c36",
+                  "primary-fixed": "#00e3fd",
+                  "primary-container": "#00e3fd",
+                  "on-primary-fixed-variant": "#005762",
+                  "on-surface-variant": "#a9abb3",
+                  "surface-container-lowest": "#000000",
+                  "secondary-dim": "#c500e6",
+                  "on-secondary": "#3c0048",
+                  "inverse-surface": "#f9f9ff",
+                  "on-primary": "#005762",
+                  "tertiary-container": "#6d23f9",
+                  "error-dim": "#d73357",
+                  "on-background": "#ecedf6",
+                  "secondary-container": "#a100bd",
+                  "tertiary-fixed": "#bba2ff",
+                  "tertiary-dim": "#834fff",
+                  "tertiary": "#a98bff",
+                  "outline-variant": "#45484f",
+                  "surface-container-highest": "#22262f",
+                  "surface-container-low": "#10131a",
+                  "secondary-fixed": "#fbbdff",
+                  "on-secondary-fixed": "#5d006e",
+                  "error": "#ff6e84",
+                  "on-primary-container": "#004d57",
+                  "on-tertiary-fixed": "#1d0054",
+                  "primary": "#81ecff",
+                  "inverse-primary": "#006976",
+                  "on-primary-fixed": "#003840",
+                  "tertiary-fixed-dim": "#ae91ff",
+                  "on-error-container": "#ffb2b9",
+                  "surface": "#0b0e14",
+                  "inverse-on-surface": "#52555c",
+                  "primary-fixed-dim": "#00d4ec",
+                  "background": "#0b0e14",
+                  "primary-dim": "#00d4ec",
+                  "secondary-fixed-dim": "#f7a8ff",
+                  "secondary": "#e966ff",
+                  "on-tertiary-fixed-variant": "#4400aa",
+                  "surface-tint": "#81ecff",
+                  "on-error": "#490013",
+                  "on-tertiary-container": "#fcf5ff"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "fontFamily": {
+                  "headline": ["Plus Jakarta Sans"],
+                  "body": ["Inter"],
+                  "label": ["Inter"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #0b0e14;
+      font-family: 'Inter', sans-serif;
+    }
+    .glass-stroke {
+      border: 1px solid rgba(69, 72, 79, 0.15);
+    }
+    .gradient-border-mask {
+      position: relative;
+    }
+    .gradient-border-mask::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px; /* The border thickness */
+      background: linear-gradient(135deg, #81ecff 0%, #e966ff 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.3;
+      transition: opacity 0.3s ease;
+    }
+    .group:hover .gradient-border-mask::before,
+    .gradient-border-mask:hover::before {
+      opacity: 0.6;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glow-blob {
+      filter: blur(120px);
+      z-index: -1;
+    }
+  </style>
+</head>
+<body class="text-on-surface selection:bg-primary/30 min-h-screen relative overflow-x-hidden">
+<!-- Background Light Leaks -->
+<div class="fixed inset-0 pointer-events-none">
+<div class="glow-blob absolute -top-[10%] -left-[10%] w-[50%] h-[50%] bg-primary/10 rounded-full"></div>
+<div class="glow-blob absolute top-[20%] -right-[5%] w-[40%] h-[60%] bg-secondary/10 rounded-full"></div>
+<div class="glow-blob absolute bottom-[10%] left-[20%] w-[30%] h-[30%] bg-tertiary/10 rounded-full"></div>
+</div>
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-center w-full px-4">
+<nav class="bg-surface/60 dark:bg-surface/80 backdrop-blur-3xl rounded-full mt-6 mx-auto max-w-fit px-6 py-3 border border-white/10 shadow-[0_8px_32px_0_rgba(236,237,246,0.06)] flex items-center gap-8 font-['Plus_Jakarta_Sans'] tracking-tight gradient-border-mask">
+<div class="text-xl font-bold tracking-tighter text-cyan-400">DevEthereal</div>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-cyan-400 font-bold border-b border-cyan-400/50 transition-all duration-300" href="#">Home</a>
+<a class="text-slate-400 hover:text-white transition-colors hover:bg-white/5 rounded-full px-2 py-1" href="#">Writing</a>
+<a class="text-slate-400 hover:text-white transition-colors hover:bg-white/5 rounded-full px-2 py-1" href="#">About</a>
+</div>
+<button class="text-cyan-400 flex items-center justify-center scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+</button>
+</nav>
+</header>
+<main class="max-w-7xl mx-auto px-6 pt-40 pb-20">
+<!-- Hero Section -->
+<section class="mb-32 relative">
+<div class="max-w-3xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 glass-stroke mb-8">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-primary text-xs font-semibold tracking-widest uppercase font-label">Status: Exploring AI</span>
+</div>
+<h1 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter mb-8 leading-[1.1]">
+          Hi, I'm Andrei. <br/>
+<span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Backend Dev, WP Expert, AI Explorer.</span>
+</h1>
+<p class="text-on-surface-variant text-lg md:text-xl max-w-2xl leading-relaxed mb-10 font-light">
+          Engineering high-performance backends and experimenting with the future of autonomous intelligence. Crafting digital experiences through the lens of performance and precision.
+        </p>
+<div class="flex flex-wrap gap-4">
+<button class="px-8 py-4 bg-gradient-to-r from-primary to-primary-container text-on-primary font-semibold rounded-full shadow-lg shadow-primary/20 scale-100 hover:scale-105 transition-all">
+            Read My Garden
+          </button>
+<button class="px-8 py-4 bg-surface-container-high/40 backdrop-blur-xl glass-stroke text-on-surface font-semibold rounded-full hover:bg-surface-container-highest/60 transition-all">
+            View Projects
+          </button>
+</div>
+</div>
+</section>
+<!-- Latest Post Feature -->
+<section class="mb-24">
+<div class="flex items-end justify-between mb-8">
+<div>
+<h2 class="font-headline text-3xl font-bold tracking-tight mb-2">Featured Insight</h2>
+<p class="text-on-surface-variant font-light">The absolute latest from the lab.</p>
+</div>
+</div>
+<div class="relative group cursor-pointer overflow-hidden rounded-[2rem] bg-surface-container-low/40 backdrop-blur-2xl glass-stroke shadow-2xl transition-all duration-500 hover:shadow-primary/5 gradient-border-mask">
+<div class="grid md:grid-cols-2 gap-0 items-stretch">
+<div class="relative h-[300px] md:h-full min-h-[400px]">
+<img class="absolute inset-0 w-full h-full object-cover rounded-t-[2rem] md:rounded-l-[2rem] md:rounded-tr-none opacity-80 group-hover:scale-105 transition-transform duration-700" data-alt="abstract digital landscape with ethereal neon glowing connections and architectural glass elements in deep space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBof6zcIPHCLRUeKUh-Ix5taYIGTQAcnvHfiZ_GO1x2SxBCJ81J1kuMMrfuelzSkRn1fyCF1Q5inqIGVgX7N4y81_uGkbJSuwdHOSeuDi-K50hN_UrLdbu7OBZK7H0IOAyXkxfNEZ1UZJxMkFdCoWQ1sKPYxcFny8v3MvqvoO0jVKOOsrOL9ISxkEMXqqWdc3taqXt6uJfX_ZsF_0Eb5LmHBwovH-Pl2XwWoiS6dsWOxoZO-AZUeIONWNhliI2ZGslAjOZh2pP3ZpT"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-low/80 to-transparent"></div>
+</div>
+<div class="p-8 md:p-12 flex flex-col justify-center">
+<div class="flex gap-4 mb-6">
+<span class="text-secondary text-xs font-bold tracking-widest uppercase">Artificial Intelligence</span>
+<span class="text-on-surface-variant/60 text-xs font-medium tracking-widest uppercase">March 14, 2024</span>
+</div>
+<h3 class="font-headline text-4xl font-bold mb-6 group-hover:text-primary transition-colors">Architecting the Neural Backbone: AI Agents in Backend Ecosystems</h3>
+<p class="text-on-surface-variant text-lg leading-relaxed mb-8">
+              How we move beyond simple API calls to building truly autonomous backend services that learn, adapt, and scale based on real-time traffic patterns.
+            </p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full glass-stroke overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a software engineer with professional lighting and a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApolOMZgJo6LuYXSE3kA-zJEJNx5-G9qd15MmIyOV3CGlbsqyCdaEyta8bwyoHDJi4J1YBM_KMBdF1VUzoFbNfTNY3PQZeSyq0Am_It9lJ91LpLmG4nmqeXT-Ay2lX4uvvEhUwVv1cstS4gvDVBBwzaDK2TWuFkuNq6oRWkJwfj0RAxt3i6r3IIWcwTh2BICT1fwxcvBvdgLMkEw43t4l2QIT8Nvy8gRp34BtuLZI_T53UAmckPgSnlbnB_qFw82PNlvhhLk-iMXtE"/>
+</div>
+<span class="text-sm font-medium">Andrei Lupu</span>
+<span class="text-on-surface-variant mx-2 text-sm">•</span>
+<span class="text-sm text-on-surface-variant">12 min read</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Posts Grid -->
+<section class="mb-32">
+<div class="flex items-end justify-between mb-12">
+<h2 class="font-headline text-3xl font-bold tracking-tight">Recent Archives</h2>
+<a class="text-primary text-sm font-semibold flex items-center gap-2 group" href="#">
+          View all posts <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Post 1 -->
+<div class="flex flex-col bg-surface-container-high/30 backdrop-blur-xl glass-stroke rounded-[1.5rem] p-6 hover:bg-surface-container-highest/40 transition-all duration-300 group gradient-border-mask">
+<div class="aspect-video mb-6 overflow-hidden rounded-xl glass-stroke">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="close up of glowing circuit board with neon blue electricity pulses and crystalline structures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVMrd_CDlC0MXpYS_2Tj0H-2JgAqotlSuIIPBg99hGJqCQyvcJTTDwpcqt9SlBpFNCCCfUhoBMzfcNZkR7i9wZ2u50LWXv0XshMc_U2eX8l6-FVvi21K1uewX7a-q8pEIM5GKwhLcwbJv76QpvXqOPK1JoXOJUXoNBJS75NaQhJi43fVl0AdeX6P-a444hCg9vzzvOTk0SeeFZ_xRnHn1iVThONrRmwY2UqUBYuFTpO7o0TLSd_MWyjEXwIOSjmG-JtgjFiJmUQHTW"/>
+</div>
+<span class="text-primary text-[10px] font-black tracking-[0.2em] uppercase mb-3">Performance Engineering</span>
+<h4 class="font-headline text-xl font-bold mb-4 leading-snug group-hover:text-primary transition-colors">Micro-optimizing WordPress for Sub-500ms TTFB</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-8 flex-grow">
+            A deep dive into object caching strategies and database indexing that cut my client's load times by 70%.
+          </p>
+<div class="flex items-center justify-between mt-auto pt-6 border-t border-white/5">
+<span class="text-[10px] text-on-surface-variant font-medium uppercase tracking-wider">Feb 28, 2024</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="bookmark">bookmark</span>
+</div>
+</div>
+<!-- Post 2 -->
+<div class="flex flex-col bg-surface-container-high/30 backdrop-blur-xl glass-stroke rounded-[1.5rem] p-6 hover:bg-surface-container-highest/40 transition-all duration-300 group gradient-border-mask">
+<div class="aspect-video mb-6 overflow-hidden rounded-xl glass-stroke">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="minimalist 3D abstract render of flowing purple liquid metal with sharp reflections and deep shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvyR0TehgbkHNOqCRxDL9qgnJYkU13m6WwEy7ivsnIZDFBtOpoP1lcPYZ6vQ747dBlXzmjvyHDS1BMHz7xrAMsAhcx5Y-Nk6e6vqj5qyX704l-9yLJv3eFv0ituK_YDWmNjGpDLjdhgQiK_KBHLCOXF2kqNHVXXCGIOlNzRgiI3sDorXrYtT_kVXgaDnHRM5Bc_CoDGMziuLPX1sf1AHvfVygcX6ncvbH7RDswozwZz25qLR6PnZXHd05602Lr7e0Jy8r7m8QKTr5D"/>
+</div>
+<span class="text-secondary text-[10px] font-black tracking-[0.2em] uppercase mb-3">Backend Architecture</span>
+<h4 class="font-headline text-xl font-bold mb-4 leading-snug group-hover:text-secondary transition-colors">The Case for Monolithic Backend in 2024</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-8 flex-grow">
+            Why microservices might be overkill for your next startup and how to scale a structured monolith effectively.
+          </p>
+<div class="flex items-center justify-between mt-auto pt-6 border-t border-white/5">
+<span class="text-[10px] text-on-surface-variant font-medium uppercase tracking-wider">Feb 15, 2024</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="bookmark">bookmark</span>
+</div>
+</div>
+<!-- Post 3 -->
+<div class="flex flex-col bg-surface-container-high/30 backdrop-blur-xl glass-stroke rounded-[1.5rem] p-6 hover:bg-surface-container-highest/40 transition-all duration-300 group gradient-border-mask">
+<div class="aspect-video mb-6 overflow-hidden rounded-xl glass-stroke">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="dark creative studio with glowing monitors and abstract digital art on the screens soft ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZgjextobJixGZjoXEiYwdmHuGu2ipjqBfP_YxndmqCgceautWNBj2yHtdzWXp0ZMLDh5EjVNwelJOBID6oR2OvkpelyDbiIoqJLzF8R_sINTZip0cx7kBGNwoi_z0IMU96AGWqBRhJK9KwqQzmQAbzgT_iE5xtZ77z-kZJNpcY-4mBG33cJ-robioNxR4hHlPqhsohwoR5Qhc7ouc2QZQV2lRl8ZdQxGMsPYkoiuAyA3Oy9HqOLXliiMbu8bT5grVCvNJ-CQ5Je5a"/>
+</div>
+<span class="text-tertiary text-[10px] font-black tracking-[0.2em] uppercase mb-3">Future Tech</span>
+<h4 class="font-headline text-xl font-bold mb-4 leading-snug group-hover:text-tertiary transition-colors">Living with LLMs: My Daily AI Workflow</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-8 flex-grow">
+            Exploring the actual tools and prompts I use to accelerate backend development and bug squashing.
+          </p>
+<div class="flex items-center justify-between mt-auto pt-6 border-t border-white/5">
+<span class="text-[10px] text-on-surface-variant font-medium uppercase tracking-wider">Jan 30, 2024</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="bookmark">bookmark</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter Glass Box -->
+<section class="max-w-4xl mx-auto">
+<div class="relative p-8 md:p-16 rounded-[2.5rem] bg-gradient-to-br from-surface-container-high/60 to-surface-container-low/60 backdrop-blur-3xl glass-stroke overflow-hidden text-center gradient-border-mask">
+<div class="glow-blob absolute -top-1/2 left-1/2 -translate-x-1/2 w-[300px] h-[300px] bg-primary/20 rounded-full"></div>
+<h2 class="font-headline text-3xl font-bold mb-4">Join the Ethereal Lab</h2>
+<p class="text-on-surface-variant mb-10 max-w-md mx-auto">Curated thoughts on backend engineering and AI, delivered directly to your inbox. No fluff, just technical depth.</p>
+<div class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+<input class="flex-grow bg-surface-container-lowest/40 border border-outline-variant/20 rounded-full px-6 py-4 text-on-surface focus:outline-none focus:border-primary transition-colors backdrop-blur-md" placeholder="Enter your email" type="email"/>
+<button class="px-8 py-4 bg-primary text-on-primary font-bold rounded-full hover:shadow-[0_0_20px_rgba(129,236,255,0.4)] transition-all">Subscribe</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-transparent max-w-7xl mx-auto px-8 py-12 flex flex-col md:flex-row justify-between items-center border-t border-white/5">
+<div class="font-['Inter'] text-xs tracking-widest uppercase text-slate-500 mb-6 md:mb-0 opacity-80 hover:opacity-100 transition-opacity">
+      © 2024 Ethereal Lab. Built with precision.
+    </div>
+<div class="flex gap-8">
+<a class="font-['Inter'] text-xs tracking-widest uppercase text-slate-500 hover:text-purple-400 transition-colors" href="#">RSS</a>
+<a class="font-['Inter'] text-xs tracking-widest uppercase text-slate-500 hover:text-purple-400 transition-colors" href="#">Twitter</a>
+<a class="font-['Inter'] text-xs tracking-widest uppercase text-slate-500 hover:text-purple-400 transition-colors" href="#">GitHub</a>
+</div>
+</footer>
+</body></html>

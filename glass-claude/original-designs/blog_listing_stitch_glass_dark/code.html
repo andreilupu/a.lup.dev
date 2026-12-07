@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#ffb2b9",
+                    "secondary-dim": "#c500e6",
+                    "primary-container": "#00e3fd",
+                    "on-primary-fixed-variant": "#005762",
+                    "primary-fixed-dim": "#00d4ec",
+                    "secondary-container": "#a100bd",
+                    "on-secondary-container": "#fff5fa",
+                    "on-primary": "#005762",
+                    "tertiary": "#a98bff",
+                    "on-tertiary-container": "#fcf5ff",
+                    "inverse-primary": "#006976",
+                    "on-secondary-fixed": "#5d006e",
+                    "outline-variant": "#45484f",
+                    "error-dim": "#d73357",
+                    "surface-container-high": "#1c2028",
+                    "on-secondary-fixed-variant": "#8b00a3",
+                    "on-tertiary": "#270069",
+                    "error-container": "#a70138",
+                    "tertiary-dim": "#834fff",
+                    "primary-dim": "#00d4ec",
+                    "primary-fixed": "#00e3fd",
+                    "primary": "#81ecff",
+                    "surface-container-low": "#10131a",
+                    "surface-container-highest": "#22262f",
+                    "on-tertiary-fixed-variant": "#4400aa",
+                    "on-tertiary-fixed": "#1d0054",
+                    "on-primary-container": "#004d57",
+                    "on-surface": "#ecedf6",
+                    "surface-tint": "#81ecff",
+                    "on-background": "#ecedf6",
+                    "surface-dim": "#0b0e14",
+                    "error": "#ff6e84",
+                    "surface-container-lowest": "#000000",
+                    "on-surface-variant": "#a9abb3",
+                    "outline": "#73757d",
+                    "tertiary-fixed-dim": "#ae91ff",
+                    "inverse-surface": "#f9f9ff",
+                    "tertiary-fixed": "#bba2ff",
+                    "surface": "#0b0e14",
+                    "surface-variant": "#22262f",
+                    "surface-container": "#161a21",
+                    "surface-bright": "#282c36",
+                    "on-error": "#490013",
+                    "secondary-fixed-dim": "#f7a8ff",
+                    "secondary": "#e966ff",
+                    "background": "#0b0e14",
+                    "secondary-fixed": "#fbbdff",
+                    "on-secondary": "#3c0048",
+                    "on-primary-fixed": "#003840",
+                    "tertiary-container": "#6d23f9",
+                    "inverse-on-surface": "#52555c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-gradient-border {
+            position: relative;
+        }
+        .glass-gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(to bottom right, rgba(129, 236, 255, 0.3), rgba(233, 102, 255, 0.1), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .glow-blob {
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary/30 selection:text-primary min-h-screen">
+<!-- Background Glow Blobs -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+<div class="absolute top-[-10%] right-[10%] w-[500px] h-[500px] bg-primary glow-blob rounded-full"></div>
+<div class="absolute bottom-[20%] left-[-5%] w-[400px] h-[400px] bg-secondary glow-blob rounded-full"></div>
+</div>
+<!-- Navigation Shell -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-3">
+<div class="bg-surface/60 backdrop-blur-3xl rounded-full mt-6 mx-auto max-w-fit border border-white/10 shadow-[0_8px_32px_0_rgba(129,236,255,0.1)] flex items-center px-6 py-2 gap-8">
+<span class="text-2xl font-bold tracking-tighter text-cyan-400 font-headline">Stitch Glass</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-cyan-400 font-bold border-b-2 border-cyan-400 pb-1 font-inter tracking-tight" href="#">Essays</a>
+<a class="text-slate-400 hover:text-white transition-colors font-inter tracking-tight" href="#">Labs</a>
+<a class="text-slate-400 hover:text-white transition-colors font-inter tracking-tight" href="#">Archive</a>
+</div>
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-5 py-1.5 rounded-full font-semibold text-sm hover:scale-95 active:scale-90 transition-all duration-200">
+                Subscribe
+            </button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="relative pt-36 pb-20 px-6 max-w-4xl mx-auto">
+<!-- Hero Header -->
+<header class="mb-20 space-y-4">
+<div class="flex items-center gap-2 text-primary uppercase tracking-[0.2em] text-[10px] font-bold">
+<span class="w-8 h-[1px] bg-primary"></span>
+                Digital Journal
+            </div>
+<h1 class="text-5xl md:text-7xl font-extrabold font-headline tracking-tighter text-white">
+                Andrei <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Lupu</span>
+</h1>
+<p class="text-on-surface-variant text-lg max-w-xl leading-relaxed font-light">
+                Architecting ethereal interfaces and documenting the intersection of light, code, and human interaction.
+            </p>
+</header>
+<!-- Article List -->
+<section class="space-y-12">
+<!-- Article Card 1 -->
+<article class="group relative bg-surface-container-low/40 backdrop-blur-md rounded-xl glass-gradient-border p-6 md:p-8 flex flex-col md:flex-row gap-8 hover:bg-surface-container-high/60 transition-all duration-500 shadow-2xl overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-10 -mt-10 group-hover:bg-primary/20 transition-colors"></div>
+<div class="w-full md:w-64 h-48 md:h-64 shrink-0 rounded-lg overflow-hidden relative">
+<img alt="Minimalist tech interface" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="close-up of a futuristic glass interface with glowing cyan circuit lines and soft purple ambient lighting in a dark room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByYxBAX-aVHn0TPOlrZqJklmq84SoQg6qojs2RB3Qopa9RQciK47Wo89e4zRf_4lZiRbfMnp3U9CTeHCRW0c97dl4kKjKHI5tI7fHot4y0Mn2lhIViOQHydE4q0pgSpJyQf5fv6fZGIxH7fDSuW-ouNna0V3xDlUsb7FQ-1X3VrspFQDMkBpnriAJAbRPVjUtaKM6gSaqOrr9Yoqf9p1Fp9yuAsizdtS3dJatukCjPgeTUBeYKdzvsZX5Q9BHXlLp3Y42Vh4CxCb_b"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim to-transparent opacity-40"></div>
+</div>
+<div class="flex flex-col justify-center space-y-4">
+<div class="flex items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+<span>Mar 24, 2024</span>
+<span class="w-1 h-1 bg-primary rounded-full"></span>
+<span class="text-primary">Interface Theory</span>
+</div>
+<h2 class="text-2xl md:text-3xl font-bold font-headline leading-tight text-on-surface group-hover:text-primary transition-colors">
+                        The Physics of Digital Light: Why Glass Wins
+                    </h2>
+<p class="text-on-surface-variant leading-relaxed text-sm md:text-base line-clamp-3">
+                        Exploring how translucency and refractive shaders create a sense of physical weight in non-physical spaces. We dive deep into the psychology of depth and why the 'Ethereal' look is more than just a trend.
+                    </p>
+<div class="pt-2">
+<a class="inline-flex items-center gap-2 text-secondary text-sm font-semibold group/link" href="#">
+                            Read Essay 
+                            <span class="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Article Card 2 -->
+<article class="group relative bg-surface-container-low/40 backdrop-blur-md rounded-xl glass-gradient-border p-6 md:p-8 flex flex-col md:flex-row gap-8 hover:bg-surface-container-high/60 transition-all duration-500 shadow-2xl overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-full blur-3xl -mr-10 -mt-10 group-hover:bg-secondary/20 transition-colors"></div>
+<div class="w-full md:w-64 h-48 md:h-64 shrink-0 rounded-lg overflow-hidden relative">
+<img alt="Abstract architectural shapes" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="high contrast architectural shot of curved black glass building with vibrant purple neon light reflections at midnight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFmbqDECcbEOhqdoVDJ0FBrFXR5v-X0w4YcQPtxUUMqSMu0KY40qPwLWfFdkgVgNm7h9SBrdftEMrMiafAPbZlXk2516QEnxAlr65E8yAx6V2KLPwgBGWdvdtp9uReCX8uaibV1DTZu9J_KvaaVeWwbZLPO3MqVFFLHtlEqww7tnB75ZyspvnH2VYmpEx92Ctu0uG-km0gj9Hvi-iVafFpeB5ioBYAUgNrWAJPcMQq3zrNUJUuWgLZkVN2cG1C-Vp3ki_X5rzlCVMp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim to-transparent opacity-40"></div>
+</div>
+<div class="flex flex-col justify-center space-y-4">
+<div class="flex items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+<span>Feb 12, 2024</span>
+<span class="w-1 h-1 bg-secondary rounded-full"></span>
+<span class="text-secondary">Philosophy</span>
+</div>
+<h2 class="text-2xl md:text-3xl font-bold font-headline leading-tight text-on-surface group-hover:text-secondary transition-colors">
+                        Stitching Reality: The Modular Future
+                    </h2>
+<p class="text-on-surface-variant leading-relaxed text-sm md:text-base line-clamp-3">
+                        How component-driven design systems are evolving into autonomous micro-environments. An analysis of the 'Stitch' philosophy and its impact on user agency and content discoverability.
+                    </p>
+<div class="pt-2">
+<a class="inline-flex items-center gap-2 text-primary text-sm font-semibold group/link" href="#">
+                            Read Essay 
+                            <span class="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Article Card 3 (Bento-style variation for visual interest) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<article class="group relative bg-surface-container-low/40 backdrop-blur-md rounded-xl glass-gradient-border p-6 hover:bg-surface-container-high/60 transition-all duration-500 shadow-2xl">
+<div class="h-40 rounded-lg overflow-hidden mb-6">
+<img alt="Coding visual" class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="dark workstation setup with glowing mechanical keyboard and multi-monitor setup displaying complex code in cyan and magenta colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKokJ95MtyKLlHJzL3v2JPF62s406u8hdvWZyM9n26DllkOnzYPlvRabv-u2emZlZy-c6vvtlQetZTVvulx5iU4ZZDDDuw1IIqK4cZDW_DUgdAHeeNJdkyNbM0GN426uMg7j0Se6jyF8jztE2hc-_06P2hq5F9g51f22zbAT9RVd5wibAHJPQ8jEYFw8Pra3YAACNpUD6iG969K7hnd3Xtvj3rjGVgtdKjKM1kOG4Of52d8eWSPX_40eSWw5llZfMZ2KrjBjX6vwPy"/>
+</div>
+<div class="space-y-3">
+<div class="text-[10px] font-bold uppercase tracking-widest text-primary">Lab Notes</div>
+<h3 class="text-xl font-bold font-headline text-white group-hover:text-primary transition-colors">Optimizing Blur Performance</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2">Technical breakdown of achieving 60fps backdrop filters in modern browsers.</p>
+</div>
+</article>
+<article class="group relative bg-surface-container-low/40 backdrop-blur-md rounded-xl glass-gradient-border p-6 hover:bg-surface-container-high/60 transition-all duration-500 shadow-2xl">
+<div class="h-40 rounded-lg overflow-hidden mb-6">
+<img alt="Artistic glow" class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="abstract composition of floating geometric crystals and iridescent smoke patterns with soft glowing edges on black background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMfr_2zuNFOmD-VfElk_5LjpirHaErz6BJ6s8q-abTSeg86eAJug7f7cCN4C89u50oqsEqqco_0fEM-rlxZUujRvFqyzYN5i7xkvH0MLMd6G09t9ckS7vUotqq89zk4Zhm6XAuh-GK2HN2mzUbjO70Fjqa8I6lDGQ7HCWuQjuwq9DCNpRk3p6DLebzIddir2yTUdF7jnLq3tweEovdZAUCFl_2eS2S7sCjRAPBMsvow9L14i01tFAOIDF_w9A8xnil5N-IgE4id3uL"/>
+</div>
+<div class="space-y-3">
+<div class="text-[10px] font-bold uppercase tracking-widest text-secondary">Aesthetics</div>
+<h3 class="text-xl font-bold font-headline text-white group-hover:text-secondary transition-colors">The Neon Minimalist</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2">Finding balance between high-energy color and functional whitespace.</p>
+</div>
+</article>
+</div>
+</section>
+<!-- Pagination -->
+<div class="mt-20 flex justify-center items-center gap-4">
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center border border-white/5 hover:bg-primary/20 hover:text-primary transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<span class="text-sm font-medium text-slate-400">01 / 04</span>
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center border border-white/5 hover:bg-primary/20 hover:text-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</main>
+<!-- Footer Shell -->
+<footer class="flex flex-col md:flex-row justify-between items-center px-12 border-t border-white/5 mt-20 w-full py-12 bg-transparent">
+<div class="font-inter text-xs tracking-widest uppercase text-slate-500 opacity-80 hover:opacity-100 transition-opacity">
+            © 2024 Stitch Glass Ethereal Lab
+        </div>
+<div class="flex gap-8 mt-6 md:mt-0">
+<a class="font-inter text-xs tracking-widest uppercase text-slate-500 hover:text-purple-400 transition-colors" href="#">Privacy</a>
+<a class="font-inter text-xs tracking-widest uppercase text-slate-500 hover:text-purple-400 transition-colors" href="#">Terms</a>
+<a class="font-inter text-xs tracking-widest uppercase text-slate-500 hover:text-purple-400 transition-colors" href="#">Github</a>
+</div>
+</footer>
+</body></html>

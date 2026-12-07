@@ -1,0 +1,76 @@
+<!-- wp:template-part {"slug":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"single-post-main","layout":{"type":"default"}} -->
+<main class="wp-block-group single-post-main">
+
+<!-- wp:group {"className":"single-post-header","layout":{"type":"default"}} -->
+<div class="wp-block-group single-post-header">
+
+<!-- wp:post-title {"level":1,"className":"single-post-title"} /-->
+
+<!-- wp:group {"className":"single-post-meta","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group single-post-meta">
+<!-- wp:post-terms {"term":"category","className":"single-post-category"} /-->
+<!-- wp:post-date {"className":"single-post-date"} /-->
+</div>
+<!-- /wp:group -->
+
+</div>
+<!-- /wp:group -->
+
+<!-- wp:post-featured-image {"className":"single-post-image"} /-->
+
+<!-- wp:post-content {"layout":{"type":"constrained","contentSize":"800px"}} /-->
+
+<!-- wp:group {"className":"single-post-navigation","layout":{"type":"flex","justifyContent":"space-between"}} -->
+<div class="wp-block-group single-post-navigation">
+<!-- wp:post-navigation-link {"type":"previous","showTitle":true,"linkLabel":true,"label":"Previous Essay","className":"nav-previous"} /-->
+<!-- wp:post-navigation-link {"type":"next","showTitle":true,"linkLabel":true,"label":"Next Essay","className":"nav-next"} /-->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"single-comments","layout":{"type":"default"}} -->
+<div class="wp-block-group single-comments">
+
+<!-- wp:comments -->
+<div class="wp-block-comments">
+
+<!-- wp:comments-title /-->
+
+<!-- wp:comment-template -->
+
+<!-- wp:group {"className":"comment-item","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group comment-item">
+<!-- wp:avatar {"size":40} /-->
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:comment-author-name /-->
+<!-- wp:comment-date /-->
+<!-- wp:comment-content /-->
+<!-- wp:comment-reply-link /-->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+
+<!-- /wp:comment-template -->
+
+<!-- wp:comments-pagination -->
+<div class="wp-block-comments-pagination">
+<!-- wp:comments-pagination-previous /-->
+<!-- wp:comments-pagination-next /-->
+</div>
+<!-- /wp:comments-pagination -->
+
+<!-- wp:post-comments-form /-->
+
+</div>
+<!-- /wp:comments -->
+
+</div>
+<!-- /wp:group -->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","area":"footer"} /-->

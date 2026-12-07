@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#ffb2b9",
+                        "secondary-dim": "#c500e6",
+                        "primary-container": "#00e3fd",
+                        "on-primary-fixed-variant": "#005762",
+                        "primary-fixed-dim": "#00d4ec",
+                        "secondary-container": "#a100bd",
+                        "on-secondary-container": "#fff5fa",
+                        "on-primary": "#005762",
+                        "tertiary": "#a98bff",
+                        "on-tertiary-container": "#fcf5ff",
+                        "inverse-primary": "#006976",
+                        "on-secondary-fixed": "#5d006e",
+                        "outline-variant": "#45484f",
+                        "error-dim": "#d73357",
+                        "surface-container-high": "#1c2028",
+                        "on-secondary-fixed-variant": "#8b00a3",
+                        "on-tertiary": "#270069",
+                        "error-container": "#a70138",
+                        "tertiary-dim": "#834fff",
+                        "primary-dim": "#00d4ec",
+                        "primary-fixed": "#00e3fd",
+                        "primary": "#81ecff",
+                        "surface-container-low": "#10131a",
+                        "surface-container-highest": "#22262f",
+                        "on-tertiary-fixed-variant": "#4400aa",
+                        "on-tertiary-fixed": "#1d0054",
+                        "on-primary-container": "#004d57",
+                        "on-surface": "#ecedf6",
+                        "surface-tint": "#81ecff",
+                        "on-background": "#ecedf6",
+                        "surface-dim": "#0b0e14",
+                        "error": "#ff6e84",
+                        "surface-container-lowest": "#000000",
+                        "on-surface-variant": "#a9abb3",
+                        "outline": "#73757d",
+                        "tertiary-fixed-dim": "#ae91ff",
+                        "inverse-surface": "#f9f9ff",
+                        "tertiary-fixed": "#bba2ff",
+                        "surface": "#0b0e14",
+                        "surface-variant": "#22262f",
+                        "surface-container": "#161a21",
+                        "surface-bright": "#282c36",
+                        "on-error": "#490013",
+                        "secondary-fixed-dim": "#f7a8ff",
+                        "secondary": "#e966ff",
+                        "background": "#0b0e14",
+                        "secondary-fixed": "#fbbdff",
+                        "on-secondary": "#3c0048",
+                        "on-primary-fixed": "#003840",
+                        "tertiary-container": "#6d23f9",
+                        "inverse-on-surface": "#52555c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-block {
+            backdrop-filter: blur(24px);
+            background: rgba(22, 26, 33, 0.6);
+        }
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(to right, #81ecff, #e966ff);
+            padding: 1px;
+        }
+        .gradient-border-inner {
+            background: #0b0e14;
+            height: 100%;
+            width: 100%;
+        }
+        .glow-blob {
+            filter: blur(120px);
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30">
+<!-- Background Atmospheric Glows -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+<div class="glow-blob absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-primary/10 rounded-full"></div>
+<div class="glow-blob absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-secondary/10 rounded-full"></div>
+<div class="glow-blob absolute top-[20%] right-[15%] w-[300px] h-[300px] bg-tertiary/5 rounded-full"></div>
+</div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-3 bg-surface/60 backdrop-blur-3xl rounded-full mt-6 mx-auto max-w-fit border border-white/10 shadow-[0_8px_32px_0_rgba(129,236,255,0.1)] font-headline tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold tracking-tighter text-cyan-400">Stitch Glass</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-cyan-400 font-bold border-b-2 border-cyan-400 pb-1" href="#">Essays</a>
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Labs</a>
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Archive</a>
+</div>
+</div>
+<div class="flex items-center ml-8 gap-4">
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-6 py-2 rounded-full font-bold scale-95 active:scale-90 duration-200 transition-all">
+                Subscribe
+            </button>
+</div>
+</nav>
+<main class="relative pt-40 pb-20 px-6 max-w-3xl mx-auto">
+<!-- Article Header -->
+<header class="mb-16">
+<div class="flex items-center gap-3 mb-6">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase bg-primary/10 text-primary border border-primary/20">Engineering</span>
+<time class="text-on-surface-variant text-sm font-label">Oct 24, 2024</time>
+<span class="text-on-surface-variant text-sm">•</span>
+<span class="text-on-surface-variant text-sm font-label">12 min read</span>
+</div>
+<h1 class="font-headline text-5xl md:text-6xl font-extrabold tracking-tighter leading-[1.1] mb-8 bg-gradient-to-br from-white via-white to-white/60 bg-clip-text text-transparent">
+                Architecting Atmospheric Interfaces with Luminous Depth
+            </h1>
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 rounded-full border border-primary/20 p-0.5 overflow-hidden">
+<img class="w-full h-full object-cover rounded-full" data-alt="close-up portrait of Andrei Lupu, a creative developer with a focused expression, soft studio lighting on dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAJAx94U9CC636XRYxqvts_8ppvvuvwMd41f9xCrPgadSnnHtIvDYnhaljyrs903TBzoYnt9iSSuoR5claf3--jsNFFEGw010ko5ZWFNNX58OshrM2zHXIhdAekCUopaWiCMdLfV0noBa4igz74Sv35uj4AhGcndqweEuJ5Z89UfyDfsioBC9TXhvuYp0ETwg6Y_b1gkxDXukMwEARAoWpvmS6FPMcP2RfYRyAJGoGQW9vk3H4hLlQFE_ljR4xFHuWQhzk3fvcPkXr"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Andrei Lupu</p>
+<p class="text-xs text-on-surface-variant">Principal Design Technologist</p>
+</div>
+</div>
+</header>
+<!-- Featured Image -->
+<div class="mb-16 rounded-[2rem] overflow-hidden shadow-2xl border border-white/5">
+<img class="w-full aspect-[16/9] object-cover" data-alt="abstract digital landscape with ethereal blue and purple glowing shapes floating in a deep dark void with misty textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-G6FxvLHqlCn-e5sPFefoS4TmYivlblbTWX7_ViQmxpyv6WajPeStaW4xmLCwoAXgybX2I2aqj3meElqWqYUefiwqnRk13NfGkw-wrq-E0hO_F0tfc2VGc7eFZ0b0SnVNSqMwxTzXdLQypLghXUPz72ENge4FIjQJgLQ_a_JeCSgzmPRZN3guHw826h2qRkuYqJ19zN1T6cKqPqXM0-tXsvngXauUwMTGi5F2bOew6Yr_cgMZZPwOHRO-5WKLl1OMQnWoY1dnsXqQ"/>
+</div>
+<!-- Article Body -->
+<article class="prose prose-invert prose-lg max-w-none space-y-8 leading-[1.8] text-on-surface/90 font-light">
+<p class="text-xl font-normal leading-relaxed text-on-surface">
+                The evolution of the web is moving away from the static, card-based systems of the past decade. We are entering the era of the <strong>Ethereal Lab</strong>, where interfaces breathe, glow, and react with organic fluidity.
+            </p>
+<p>
+                As we build these immersive environments, the primary challenge isn't technical capacity, but the restraint of visual noise. By leveraging tonal shifts instead of rigid borders, we allow the data to inhabit a physical space rather than just sitting on a glass sheet.
+            </p>
+<!-- Code Block Component -->
+<div class="my-12 glass-block rounded-2xl border border-white/10 p-6 shadow-xl relative group">
+<div class="flex items-center justify-between mb-4 border-b border-white/5 pb-4">
+<div class="flex gap-1.5">
+<div class="w-3 h-3 rounded-full bg-error/40"></div>
+<div class="w-3 h-3 rounded-full bg-primary/40"></div>
+<div class="w-3 h-3 rounded-full bg-secondary/40"></div>
+</div>
+<span class="text-[10px] font-mono text-on-surface-variant tracking-widest uppercase">luminous-engine.ts</span>
+</div>
+<pre class="font-mono text-sm overflow-x-auto text-primary-dim/90"><code>const createEtherealGlow = (intensity: number) =&gt; {
+  return {
+    backdropFilter: `blur(${intensity * 16}px)`,
+    background: `rgba(255, 255, 255, ${intensity * 0.05})`,
+    boxShadow: `0 8px 32px 0 rgba(0, 227, 253, ${intensity * 0.1})`,
+  };
+};
+
+export default createEtherealGlow;</code></pre>
+</div>
+<h2 class="font-headline text-3xl font-bold tracking-tight text-white mt-16 mb-6">The "No-Line" Philosophy</h2>
+<p>
+                In Luminous Depth, the traditional 1px border is a relic. We define boundaries through <strong>elevation hierarchy</strong>. A container isn't a box; it's a layer of refraction. When we stack surface-container tiers, we create a natural hierarchy that the human eye interprets more comfortably than sharp lines.
+            </p>
+<!-- Quote Block Component -->
+<blockquote class="my-16 border-l-4 border-secondary p-8 bg-gradient-to-r from-secondary/5 to-transparent rounded-r-2xl italic text-2xl font-light text-on-surface">
+                "Data shouldn't be trapped in a grid; it should float in an ecosystem of light and shadow."
+            </blockquote>
+<p>
+                When an object must float, we use multi-layered shadows. The shadow token is no longer just black; it's a tinted version of the surface color, simulating how light passes through frosted glass and hits the layers beneath.
+            </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-12">
+<div class="p-8 rounded-3xl bg-surface-container-low border border-white/5">
+<h3 class="font-bold text-white mb-3">Tonal Transitions</h3>
+<p class="text-sm text-on-surface-variant">Using surface-container variants to create depth without visual friction.</p>
+</div>
+<div class="p-8 rounded-3xl bg-surface-container-highest border border-white/5">
+<h3 class="font-bold text-white mb-3">Atmospheric Layering</h3>
+<p class="text-sm text-on-surface-variant">Stacking blurs and gradients to guide the user's focus naturally.</p>
+</div>
+</div>
+</article>
+<!-- Post Interaction & Share -->
+<section class="mt-20 pt-10 border-t border-white/5 flex flex-wrap items-center justify-between gap-6">
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-container-high hover:bg-primary/20 transition-all duration-300 group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">favorite</span>
+<span class="text-sm font-bold">1.2k</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-container-high hover:bg-secondary/20 transition-all duration-300 group">
+<span class="material-symbols-outlined text-secondary group-hover:scale-110 transition-transform">comment</span>
+<span class="text-sm font-bold">48</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-sm text-on-surface-variant mr-2">Share story</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container border border-white/5 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">link</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container border border-white/5 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">alternate_email</span>
+</button>
+</div>
+</section>
+<!-- Next/Previous Navigation -->
+<section class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4">
+<a class="group p-6 rounded-3xl bg-surface-container-low hover:bg-surface-container-high border border-white/5 transition-all" href="#">
+<p class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant mb-2">Previous Essay</p>
+<h4 class="font-headline font-bold text-lg group-hover:text-primary transition-colors">Designing for the Void</h4>
+</a>
+<a class="group p-6 rounded-3xl bg-surface-container-low hover:bg-surface-container-high border border-white/5 transition-all text-right" href="#">
+<p class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant mb-2">Next Essay</p>
+<h4 class="font-headline font-bold text-lg group-hover:text-secondary transition-colors">The Physics of Blur</h4>
+</a>
+</section>
+<!-- Comments Section -->
+<section class="mt-24">
+<h3 class="font-headline text-2xl font-bold mb-10">Discussion (3)</h3>
+<div class="space-y-8">
+<!-- Comment Input -->
+<div class="glass-block p-6 rounded-3xl border border-white/5 mb-12">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-on-surface-variant/50 min-h-[100px] resize-none" placeholder="Join the conversation..."></textarea>
+<div class="flex justify-end mt-4">
+<button class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary px-8 py-2 rounded-full font-bold transition-all duration-300">
+                            Post Comment
+                        </button>
+</div>
+</div>
+<!-- Sample Comment -->
+<div class="flex gap-5">
+<div class="w-10 h-10 rounded-full bg-tertiary/20 flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">person</span>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-1">
+<span class="font-bold text-sm">Elena Voss</span>
+<span class="text-[10px] text-on-surface-variant">2 hours ago</span>
+</div>
+<p class="text-on-surface/80 text-sm leading-relaxed">
+                            The "ghost border" concept is fascinating. I've noticed how much cleaner the UI feels when you let the background glow bleed through the containers. Great read!
+                        </p>
+<button class="mt-3 text-[10px] font-bold uppercase tracking-widest text-primary hover:text-white transition-colors">Reply</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="flex flex-col md:flex-row justify-between items-center px-12 border-t border-white/5 mt-20 w-full py-12 bg-transparent font-inter text-xs tracking-widest uppercase">
+<p class="text-slate-500">© 2024 Stitch Glass Ethereal Lab</p>
+<div class="flex gap-8 mt-6 md:mt-0">
+<a class="text-slate-500 hover:text-purple-400 transition-colors opacity-80 hover:opacity-100" href="#">Privacy</a>
+<a class="text-slate-500 hover:text-purple-400 transition-colors opacity-80 hover:opacity-100" href="#">Terms</a>
+<a class="text-slate-500 hover:text-purple-400 transition-colors opacity-80 hover:opacity-100" href="#">Github</a>
+</div>
+</footer>
+</body></html>

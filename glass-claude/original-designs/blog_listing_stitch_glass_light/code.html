@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Essays — Stitch Glass</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error": "#ffefee",
+                      "surface-variant": "#d9dde0",
+                      "surface-container": "#e5e9eb",
+                      "surface-bright": "#f5f7f9",
+                      "surface": "#f5f7f9",
+                      "inverse-surface": "#0b0f10",
+                      "tertiary-fixed": "#ff8eaf",
+                      "tertiary-container": "#ff8eaf",
+                      "inverse-on-surface": "#9a9d9f",
+                      "background": "#f5f7f9",
+                      "secondary-fixed": "#d8caff",
+                      "on-secondary": "#f7f0ff",
+                      "on-primary-fixed": "#003842",
+                      "secondary-fixed-dim": "#cabaff",
+                      "secondary": "#652fe7",
+                      "on-primary-container": "#004d5a",
+                      "on-surface": "#2c2f31",
+                      "surface-container-highest": "#d9dde0",
+                      "on-tertiary-fixed-variant": "#760038",
+                      "on-tertiary-fixed": "#380017",
+                      "surface-container-low": "#eef1f3",
+                      "outline": "#747779",
+                      "tertiary-fixed-dim": "#ff75a2",
+                      "error": "#b31b25",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface-variant": "#595c5e",
+                      "surface-dim": "#d0d5d8",
+                      "surface-tint": "#006575",
+                      "on-background": "#2c2f31",
+                      "inverse-primary": "#54e0fd",
+                      "on-secondary-fixed": "#3b00a0",
+                      "tertiary": "#a7295a",
+                      "on-tertiary-container": "#66002f",
+                      "on-primary": "#dcf7ff",
+                      "error-container": "#fb5151",
+                      "tertiary-dim": "#971b4e",
+                      "primary-dim": "#005866",
+                      "primary-fixed": "#54e0fd",
+                      "primary": "#006575",
+                      "surface-container-high": "#dfe3e6",
+                      "on-secondary-fixed-variant": "#591bdc",
+                      "on-tertiary": "#ffeff1",
+                      "outline-variant": "#abadaf",
+                      "error-dim": "#9f0519",
+                      "secondary-dim": "#5819db",
+                      "primary-container": "#54e0fd",
+                      "on-error-container": "#570008",
+                      "on-secondary-container": "#5000d2",
+                      "secondary-container": "#d8caff",
+                      "on-primary-fixed-variant": "#005765",
+                      "primary-fixed-dim": "#40d2ee"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Space Grotesk"],
+                      "body": ["Manrope"],
+                      "label": ["Inter"]
+              }
+            },
+          }
+        }
+      </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: saturate(180%) blur(20px);
+        }
+        .light-leak {
+            filter: blur(120px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+      </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased overflow-x-hidden min-h-screen">
+<!-- Luminous Lab Atmospheric Backgrounds -->
+<div class="fixed top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-primary light-leak"></div>
+<div class="fixed bottom-[-5%] left-[-10%] w-[500px] h-[500px] rounded-full bg-secondary light-leak"></div>
+<div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-inverse-primary light-leak opacity-10"></div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-8 py-3 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl rounded-full mt-4 mx-auto max-w-4xl shadow-[0_8px_32px_0_rgba(0,229,255,0.1)]">
+<div class="text-2xl font-bold tracking-tighter text-slate-900 dark:text-white font-headline">Stitch Glass</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-cyan-600 dark:text-cyan-400 font-semibold border-b-2 border-cyan-500 font-headline tracking-tight text-sm" href="#">Essays</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors font-headline tracking-tight text-sm" href="#">Labs</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors font-headline tracking-tight text-sm" href="#">Archive</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors font-headline tracking-tight text-sm" href="#">About</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-white/40 dark:hover:bg-slate-800/40 rounded-full transition-all scale-95 active:scale-90 duration-200">
+<span class="material-symbols-outlined text-slate-900 dark:text-white">dark_mode</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="max-w-5xl mx-auto px-8 pt-40 pb-20">
+<!-- Editorial Header Section -->
+<header class="mb-24 relative">
+<div class="absolute -left-12 -top-12 w-32 h-32 bg-primary-container/20 rounded-full blur-3xl"></div>
+<h1 class="font-headline text-7xl md:text-8xl font-bold tracking-tighter text-on-surface mb-6">
+                Essays<span class="text-primary">.</span>
+</h1>
+<p class="font-body text-xl text-on-surface-variant max-w-xl leading-relaxed">
+                Reflections on the intersection of optical physics, digital craftsmanship, and the future of sentient interfaces.
+            </p>
+</header>
+<!-- Article List: Single Column/Staggered Grid -->
+<section class="space-y-32">
+<!-- Featured Article -->
+<article class="group relative">
+<div class="grid md:grid-cols-12 gap-12 items-center">
+<div class="md:col-span-7">
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low aspect-[16/9]">
+<img alt="The Luminous Interface" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="abstract flowing blue and cyan liquid light with refractive glass prisms and soft ethereal glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD94Se39BQFtiJHVBvew55qwbEzogfzovwTieewQesWR80ptNUjTfX-5Z4LHChgysGQVw0MSew6ovrirPWVyhnAybWfDb4lstIG-KYor8ex1_9wWKmIX1v4_AjjJvszRkhFnqGwBvHrfjSt-tARv8bxuyVYD-KHM0BX_NV85TKng2G-G25j94xyFAXYFn-IIug9CKUr6uiyIUudlTsljC5IPxbhofET5qvv1ziXO92dmj7544ZHPHCbS8sJAWrYth_HpLSMfgVQx0ht"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
+<div class="md:col-span-5">
+<div class="inline-block px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-xs font-semibold mb-6">
+                            PHORETICS
+                        </div>
+<h2 class="font-headline text-4xl font-bold tracking-tight mb-4 group-hover:text-primary transition-colors">
+                            The Ghost in the Glass: Refractive Design Systems
+                        </h2>
+<p class="text-on-surface-variant text-lg leading-relaxed mb-6">
+                            How we moved beyond the box model to embrace light as a first-class citizen in user interface engineering.
+                        </p>
+<a class="inline-flex items-center gap-2 font-headline font-bold text-primary group-hover:gap-4 transition-all" href="#">
+                            READ ESSAY <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Article Card 02 -->
+<article class="group relative">
+<div class="flex flex-col md:flex-row-reverse gap-12 items-center">
+<div class="w-full md:w-1/2">
+<div class="relative p-[1px] rounded-xl overflow-hidden bg-gradient-to-br from-primary-fixed/30 to-secondary-fixed/30">
+<div class="glass-card rounded-xl overflow-hidden">
+<img alt="Precision Geometry" class="w-full aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-110" data-alt="geometric crystalline structures lit by soft neon cyan light on a clean studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDY06MnaChUdCL0xMQ09F5-jGzdSxmpcbb9llXOKUZYb5KSiNN5fyJR5Sta4kBj1GccnIh9wUZNepya99kvEhjkN7PUiWz6DtcXJ7fUBq_5pwxzay2-9Ccsz6VErlm_mEIJlwBnC6lLFm51J4JzcKnnl_kEIA0RL2B92Nemf0h7gqGOhjP_wDyPevkHFlc3fpYpOw9iS2SNfWVGuwV-5HVDmO5eLbzfsPSnpmThO00cT2i1QYDODxZCzD2ukpuTD2zWxwMjQ6qTt0fD"/>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2">
+<div class="font-label text-xs uppercase tracking-widest text-outline mb-4">May 12, 2024</div>
+<h2 class="font-headline text-3xl font-bold tracking-tight mb-4 leading-tight">
+                            Tonal Layers and the End of the Divider Line
+                        </h2>
+<p class="text-on-surface-variant text-base leading-relaxed mb-8">
+                            Exploring how spatial hierarchy can be achieved through subtle atmospheric shifts rather than rigid boundaries.
+                        </p>
+<div class="flex items-center gap-4">
+<span class="w-8 h-[1px] bg-outline-variant"></span>
+<span class="font-label text-sm text-primary font-medium">12 MIN READ</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Article Card 03 - Asymmetric / Glassmorphic Emphasis -->
+<div class="relative py-20">
+<div class="absolute left-1/2 -translate-x-1/2 top-0 w-full max-w-4xl h-full bg-primary-container/10 rounded-full blur-[100px] -z-10"></div>
+<article class="glass-card p-12 rounded-[2rem] shadow-sm flex flex-col md:flex-row gap-12 border border-white/20">
+<div class="flex-1">
+<div class="inline-flex gap-2 mb-8">
+<span class="px-2 py-1 bg-surface-container-high rounded text-[10px] font-label font-bold text-on-surface">LABS</span>
+<span class="px-2 py-1 bg-surface-container-high rounded text-[10px] font-label font-bold text-on-surface">AI</span>
+</div>
+<h2 class="font-headline text-5xl font-bold tracking-tighter mb-6 leading-none">
+                            Sentient <br/>Spaces.
+                        </h2>
+<p class="text-on-surface-variant text-lg mb-8 max-w-md">
+                            Why our environments should respond to our presence with the fluidity of water and the speed of light.
+                        </p>
+<button class="px-6 py-3 bg-primary text-on-primary rounded-full font-label font-semibold text-sm hover:bg-primary-dim transition-all shadow-lg shadow-primary/20">
+                            EXPLORE CASE STUDY
+                        </button>
+</div>
+<div class="w-full md:w-80 h-80 rounded-2xl overflow-hidden rotate-3 group-hover:rotate-0 transition-transform duration-500 shadow-2xl">
+<img alt="Sentient Spaces" class="w-full h-full object-cover" data-alt="futuristic desk setup with translucent monitors and soft cyan ambient backlighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwt6anl7fpQWwLKxH0KgPJALAm3fFDzhisDJqMOyHk9ivZYeTraAwVWTnRBN-2zP45UQFnSJknJvZeuTqUll4hbTuul2Vufs80YiUZEtfnQp_LAwMFpVQEl6jxLyV9tYprk1EOOTfVD0uLZ2TmBiku8zgqwJsAiTy74xFh0LNDX-JHVdz2iv2eQpbf26hOl9zM2vC2o8LIpGo68GBt9RAn6kclJRW-6cwmDyrEYAMKkpif6pwTl6OX-TqHGMDc0AB2GXGLfbtSGeVz"/>
+</div>
+</article>
+</div>
+<!-- Article Card 04 -->
+<article class="group relative max-w-3xl">
+<div class="flex flex-col gap-6">
+<div class="h-1 w-12 bg-primary rounded-full"></div>
+<div class="font-label text-xs text-outline">March 28, 2024</div>
+<h2 class="font-headline text-3xl font-bold tracking-tight group-hover:text-primary transition-colors">
+                        Atmospheric Depth: A New Perspective on Screen Real Estate
+                    </h2>
+<p class="text-on-surface-variant text-base leading-relaxed">
+                        Moving beyond the 2D plane to create digital experiences that feel physical, layered, and illuminated. We examine the psychological impact of glassmorphic depth.
+                    </p>
+<a class="text-primary font-headline font-bold text-sm border-b border-transparent hover:border-primary transition-all w-fit" href="#">
+                        CONTINUE READING
+                    </a>
+</div>
+</article>
+</section>
+<!-- Pagination / Load More -->
+<div class="mt-40 flex flex-col items-center gap-6">
+<button class="px-10 py-4 bg-surface-container-low hover:bg-surface-container-high rounded-full font-headline font-bold text-on-surface transition-all">
+                ARCHIVE EXPLORER
+            </button>
+<p class="font-label text-xs text-outline-variant">VIEWING 4 OF 42 ESSAYS</p>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full pt-20 pb-10 mt-16 bg-transparent border-t border-outline-variant/10">
+<div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex flex-col gap-2">
+<div class="text-lg font-bold text-slate-900 dark:text-white font-headline">Stitch Glass</div>
+<p class="font-['Manrope'] text-sm tracking-wide text-slate-400 dark:text-slate-500">© 2024 Stitch Glass Luminous Lab. Precision-engineered ethereal experiences.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-['Manrope'] text-sm tracking-wide text-slate-400 dark:text-slate-500 hover:text-cyan-500 transition-colors opacity-80 hover:opacity-100" href="#">Privacy</a>
+<a class="font-['Manrope'] text-sm tracking-wide text-slate-400 dark:text-slate-500 hover:text-cyan-500 transition-colors opacity-80 hover:opacity-100" href="#">Terms</a>
+<a class="font-['Manrope'] text-sm tracking-wide text-slate-400 dark:text-slate-500 hover:text-cyan-500 transition-colors opacity-80 hover:opacity-100" href="#">Twitter</a>
+<a class="font-['Manrope'] text-sm tracking-wide text-slate-400 dark:text-slate-500 hover:text-cyan-500 transition-colors opacity-80 hover:opacity-100" href="#">RSS</a>
+</div>
+</div>
+</footer>
+</body></html>

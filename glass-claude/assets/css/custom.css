@@ -1,0 +1,2054 @@
+/* ==========================================================================
+   Glass — Custom Styles
+   ========================================================================== */
+
+/* -------------------------------------------------------------------------
+   0. Self-hosted Fonts (eliminates Google Fonts chain)
+   ------------------------------------------------------------------------- */
+
+@font-face {
+	font-family: 'Inter';
+	font-style: normal;
+	font-weight: 300 600;
+	font-display: optional;
+	src: url('../fonts/inter-latin.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Manrope';
+	font-style: normal;
+	font-weight: 200 800;
+	font-display: optional;
+	src: url('../fonts/manrope-latin.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Plus Jakarta Sans';
+	font-style: normal;
+	font-weight: 400 800;
+	font-display: optional;
+	src: url('../fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Space Grotesk';
+	font-style: normal;
+	font-weight: 300 700;
+	font-display: optional;
+	src: url('../fonts/space-grotesk-latin.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* -------------------------------------------------------------------------
+   1. Custom Properties
+   ------------------------------------------------------------------------- */
+
+:root,
+html[data-theme="light"] {
+	/* Colors */
+	--glass-bg: #f5f7f9;
+	--glass-surface-lowest: #ffffff;
+	--glass-surface-low: #eef1f3;
+	--glass-surface-container: #e5e9eb;
+	--glass-surface-high: #dfe3e6;
+	--glass-surface-highest: #d9dde0;
+	--glass-on-surface: #2c2f31;
+	--glass-on-surface-variant: #595c5e;
+	--glass-primary: #006575;
+	--glass-primary-container: #54e0fd;
+	--glass-primary-dim: #005866;
+	--glass-on-primary: #dcf7ff;
+	--glass-secondary: #652fe7;
+	--glass-secondary-container: #d8caff;
+	--glass-on-secondary: #f7f0ff;
+	--glass-tertiary: #a7295a;
+	--glass-outline: #747779;
+	--glass-outline-variant: #abadaf;
+	--glass-error: #b31b25;
+	--glass-inverse-surface: #0b0f10;
+
+	/* Typography */
+	--glass-font-headline: 'Space Grotesk', sans-serif;
+	--glass-font-body: 'Manrope', sans-serif;
+	--glass-font-label: 'Inter', sans-serif;
+
+	/* Glass effects */
+	--glass-nav-bg: rgba(255, 255, 255, 0.7);
+	--glass-nav-border: rgba(0, 0, 0, 0.05);
+	--glass-nav-shadow: rgba(0, 229, 255, 0.1);
+	--glass-card-bg: rgba(255, 255, 255, 0.7);
+	--glass-card-border: rgba(255, 255, 255, 0.3);
+	--glass-glow-primary: rgba(0, 101, 117, 0.15);
+	--glass-glow-secondary: rgba(101, 47, 231, 0.15);
+	--glass-glow-tertiary: rgba(167, 41, 90, 0.08);
+	--glass-border-subtle: rgba(0, 0, 0, 0.06);
+
+	/* Gradients */
+	--glass-gradient-start: #006575;
+	--glass-gradient-end: #652fe7;
+	--glass-gradient-border-start: rgba(84, 224, 253, 0.4);
+	--glass-gradient-border-mid: rgba(101, 47, 231, 0.2);
+	--glass-gradient-border-end: rgba(84, 224, 253, 0.4);
+
+	/* Navigation */
+	--glass-nav-active: #006575;
+	--glass-nav-active-bg: rgba(0, 101, 117, 0.08);
+	--glass-nav-link: #595c5e;
+	--glass-nav-hover: #2c2f31;
+	--glass-nav-hover-bg: rgba(0, 0, 0, 0.04);
+
+	/* Buttons */
+	--glass-btn-primary-from: #006575;
+	--glass-btn-primary-to: #005866;
+	--glass-btn-primary-text: #dcf7ff;
+	--glass-btn-primary-shadow: rgba(0, 101, 117, 0.2);
+
+	/* Badge text — must pass 4.5:1 on secondary-container */
+	--glass-badge-text: #1d0054;
+
+	/* Code */
+	--glass-code-bg: #0b0f10;
+	--glass-code-text: #54e0fd;
+
+	/* Glassy border */
+	--glass-gb-accent: rgba(0, 101, 117, 0.4);
+	--glass-gb-mid: rgba(0, 101, 117, 0.1);
+	--glass-gb-faint: rgba(0, 0, 0, 0.06);
+	--glass-gb-glow: rgba(84, 224, 253, 0.4);
+	--glass-gb-glow-spread: rgba(84, 224, 253, 0.1);
+}
+
+html[data-theme="dark"] {
+	--glass-bg: #0b0e14;
+	--glass-surface-lowest: #000000;
+	--glass-surface-low: #10131a;
+	--glass-surface-container: #161a21;
+	--glass-surface-high: #1c2028;
+	--glass-surface-highest: #22262f;
+	--glass-on-surface: #c8cad4;
+	--glass-on-surface-variant: #9a9ca6;
+	--glass-primary: #81ecff;
+	--glass-primary-container: #00e3fd;
+	--glass-primary-dim: #00d4ec;
+	--glass-on-primary: #005762;
+	--glass-secondary: #e966ff;
+	--glass-secondary-container: #a100bd;
+	--glass-on-secondary: #3c0048;
+	--glass-tertiary: #a98bff;
+	--glass-outline: #73757d;
+	--glass-outline-variant: #45484f;
+	--glass-error: #ff6e84;
+	--glass-inverse-surface: #f9f9ff;
+
+	--glass-font-headline: 'Plus Jakarta Sans', sans-serif;
+	--glass-font-body: 'Inter', sans-serif;
+	--glass-font-label: 'Inter', sans-serif;
+
+	--glass-nav-bg: rgba(11, 14, 20, 0.6);
+	--glass-nav-border: rgba(255, 255, 255, 0.1);
+	--glass-nav-shadow: rgba(129, 236, 255, 0.06);
+	--glass-card-bg: rgba(16, 19, 26, 0.4);
+	--glass-card-border: rgba(255, 255, 255, 0.05);
+	--glass-glow-primary: rgba(129, 236, 255, 0.1);
+	--glass-glow-secondary: rgba(233, 102, 255, 0.1);
+	--glass-glow-tertiary: rgba(169, 139, 255, 0.05);
+	--glass-border-subtle: rgba(255, 255, 255, 0.05);
+
+	--glass-gradient-start: #81ecff;
+	--glass-gradient-end: #e966ff;
+	--glass-gradient-border-start: rgba(129, 236, 255, 0.3);
+	--glass-gradient-border-mid: rgba(233, 102, 255, 0.1);
+	--glass-gradient-border-end: transparent;
+
+	--glass-nav-active: #81ecff;
+	--glass-nav-active-bg: rgba(129, 236, 255, 0.1);
+	--glass-nav-link: #a9abb3;
+	--glass-nav-hover: #ecedf6;
+	--glass-nav-hover-bg: rgba(255, 255, 255, 0.05);
+
+	--glass-btn-primary-from: #81ecff;
+	--glass-btn-primary-to: #00e3fd;
+	--glass-btn-primary-text: #005762;
+	--glass-btn-primary-shadow: rgba(129, 236, 255, 0.2);
+
+	/* Badge text — must pass 4.5:1 on secondary-container */
+	--glass-badge-text: #f7f0ff;
+
+	--glass-code-bg: #161a21;
+	--glass-code-text: #00d4ec;
+
+	/* Glassy border */
+	--glass-gb-accent: rgba(129, 236, 255, 0.55);
+	--glass-gb-mid: rgba(129, 236, 255, 0.12);
+	--glass-gb-faint: rgba(255, 255, 255, 0.06);
+	--glass-gb-glow: rgba(129, 236, 255, 0.6);
+	--glass-gb-glow-spread: rgba(129, 236, 255, 0.2);
+}
+
+/* -------------------------------------------------------------------------
+   2. Transitions
+   ------------------------------------------------------------------------- */
+
+/* Theme toggle transitions — scoped to elements that actually change */
+body,
+.wp-block-group,
+.wp-block-heading,
+.wp-block-button__link,
+.wp-block-navigation-item__content,
+.site-header-pill,
+.site-footer,
+.footer-copyright,
+.footer-links a,
+.post-card,
+.featured-post-card,
+.blog-article-card,
+blockquote,
+.wp-block-quote,
+.wp-block-code,
+pre.wp-block-preformatted {
+	transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* -------------------------------------------------------------------------
+   3. Global Styles
+   ------------------------------------------------------------------------- */
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 100px;
+}
+
+body {
+	background-color: var(--glass-bg);
+	color: var(--glass-on-surface);
+	font-family: var(--glass-font-body);
+	letter-spacing: 0.01em;
+	overflow-x: hidden;
+	min-height: 100vh;
+	position: relative;
+}
+
+/* Slightly heavier body text in dark mode — thin fonts on dark bg are hard to read */
+html[data-theme="dark"] body {
+	font-weight: 450;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.wp-block-heading {
+	font-family: var(--glass-font-headline);
+	color: var(--glass-on-surface);
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+}
+
+::selection {
+	background: var(--glass-primary-container);
+	color: var(--glass-on-primary);
+}
+
+/* -------------------------------------------------------------------------
+   4. Background Glow Blobs
+   ------------------------------------------------------------------------- */
+
+body::before,
+body::after {
+	content: "";
+	position: fixed;
+	border-radius: 50%;
+	filter: blur(120px);
+	z-index: -1;
+	pointer-events: none;
+}
+
+body::before {
+	top: -10%;
+	left: -10%;
+	width: 50%;
+	height: 50%;
+	background: var(--glass-glow-primary);
+}
+
+body::after {
+	top: 20%;
+	right: -5%;
+	width: 40%;
+	height: 60%;
+	background: var(--glass-glow-secondary);
+}
+
+.wp-site-blocks::before {
+	content: "";
+	position: fixed;
+	bottom: 10%;
+	left: 20%;
+	width: 30%;
+	height: 30%;
+	border-radius: 50%;
+	filter: blur(120px);
+	z-index: -1;
+	pointer-events: none;
+	background: var(--glass-glow-tertiary);
+}
+
+/* -------------------------------------------------------------------------
+   5. Toggle Icons (inline SVGs — no icon font dependency)
+   ------------------------------------------------------------------------- */
+
+.toggle-icon {
+	display: inline-block;
+	width: 1.25rem;
+	height: 1.25rem;
+	flex-shrink: 0;
+}
+
+/* -------------------------------------------------------------------------
+   6. Utilities
+   ------------------------------------------------------------------------- */
+
+.gradient-text {
+	background: linear-gradient(to right, var(--glass-primary), var(--glass-secondary));
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+/* Gradient border pseudo-element mixin via class */
+.glass-border-card {
+	position: relative;
+}
+
+.glass-border-card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 1px;
+	background: linear-gradient(135deg, var(--glass-gradient-border-start), var(--glass-gradient-border-mid), var(--glass-gradient-border-end));
+	-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	pointer-events: none;
+	opacity: 0.3;
+	transition: opacity 0.3s ease;
+}
+
+/* Glassy glow border — reusable on nav, cards, buttons, tables.
+   A conic-gradient border ring that wraps the entire element,
+   brightest where light hits (top center) and subtler elsewhere.
+   Simulates light refracting through frosted glass. */
+.glass-glow-border {
+	position: relative;
+	border: none;
+}
+
+/* Full ring border via conic gradient — smooth wrap, never disappears */
+.glass-glow-border::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 1px;
+	background: conic-gradient(
+		from 180deg at 50% 0%,
+		var(--glass-gb-accent),
+		var(--glass-gb-mid) 25%,
+		var(--glass-gb-faint) 37.5%,
+		var(--glass-gb-mid) 50%,
+		var(--glass-gb-faint) 62.5%,
+		var(--glass-gb-mid) 75%,
+		var(--glass-gb-accent)
+	);
+	-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	pointer-events: none;
+	z-index: 1;
+	transition: opacity 0.4s;
+}
+
+/* Soft glow bloom at top center — blurred for smooth falloff */
+.glass-glow-border::after {
+	content: "";
+	position: absolute;
+	top: -8px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 50%;
+	height: 16px;
+	background: radial-gradient(ellipse at 50% 100%, var(--glass-gb-glow) 0%, transparent 70%);
+	filter: blur(6px);
+	pointer-events: none;
+	z-index: 2;
+	opacity: 0.8;
+	transition: width 0.4s ease, opacity 0.4s ease;
+}
+
+/* Hover: bloom widens and intensifies */
+.glass-glow-border:hover::after {
+	width: 65%;
+	opacity: 1;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.site-header-fixed {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 50;
+	display: flex;
+	justify-content: center;
+	padding: 1.5rem 1rem 0;
+	pointer-events: none;
+}
+
+.site-header-fixed.wp-block-group {
+	max-width: none;
+}
+
+/* Offset for WordPress admin bar */
+body.admin-bar .site-header-fixed {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	body.admin-bar .site-header-fixed {
+		top: 46px;
+	}
+}
+
+.site-header-pill {
+	pointer-events: auto;
+	background: var(--glass-nav-bg);
+	-webkit-backdrop-filter: blur(24px) saturate(180%);
+	backdrop-filter: blur(24px) saturate(180%);
+	border-radius: 9999px;
+	padding: 0.625rem 1.5rem;
+	box-shadow: 0 8px 32px 0 var(--glass-nav-shadow);
+	position: relative;
+	gap: 2rem;
+	align-items: center;
+	/* border handled by .glass-glow-border */
+}
+
+.site-header-pill .site-logo-text {
+	font-family: var(--glass-font-headline);
+	font-weight: 700;
+	font-size: 1.25rem;
+	letter-spacing: -0.04em;
+	color: var(--glass-on-surface);
+	white-space: nowrap;
+	margin: 0;
+}
+
+.site-header-pill .site-logo-text a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* Navigation */
+.site-header-pill .wp-block-navigation {
+	font-family: var(--glass-font-headline);
+	font-size: 0.875rem;
+	letter-spacing: -0.01em;
+}
+
+.site-header-pill .wp-block-navigation-item__content {
+	color: var(--glass-nav-link);
+	padding: 0.375rem 0.875rem;
+	text-decoration: none;
+	position: relative;
+	transition: color 0.3s;
+}
+
+/* Bottom glow pseudo-element */
+.site-header-pill .wp-block-navigation-item__content::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 0;
+	height: 2px;
+	background: var(--glass-gb-glow);
+	filter: blur(4px);
+	opacity: 0;
+	transition: width 0.35s ease, opacity 0.35s ease;
+	pointer-events: none;
+}
+
+/* Hover: glow appears + text brightens */
+.site-header-pill .wp-block-navigation-item__content:hover {
+	color: var(--glass-nav-hover);
+}
+
+.site-header-pill .wp-block-navigation-item__content:hover::after {
+	width: 70%;
+	opacity: 1;
+}
+
+/* Active: subtle color shift + glow always on */
+.site-header-pill .wp-block-navigation-item.is-active-item .wp-block-navigation-item__content {
+	color: var(--glass-nav-active);
+	font-weight: 600;
+}
+
+.site-header-pill .wp-block-navigation-item.is-active-item .wp-block-navigation-item__content::after {
+	width: 60%;
+	opacity: 0.8;
+}
+
+/* Theme toggle */
+.theme-toggle-wrapper {
+	display: flex;
+	align-items: center;
+}
+
+.theme-toggle-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 50%;
+	border: none;
+	background: transparent;
+	color: var(--glass-primary);
+	cursor: pointer;
+	transition: background 0.2s, transform 0.2s;
+}
+
+.theme-toggle-btn:hover {
+	background: var(--glass-surface-high);
+}
+
+.theme-toggle-btn:active {
+	transform: scale(0.9);
+}
+
+/* Icon visibility — CSS-driven to prevent flash.
+   Flash-prevention inline script sets data-theme synchronously before paint,
+   so these selectors are sufficient without a :root fallback. */
+[data-theme="light"] .icon-light-mode,
+[data-theme="dark"] .icon-dark-mode {
+	display: none;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+	max-width: 1280px;
+	margin: 5rem auto 0;
+	padding: 3rem 2rem;
+	border-top: 1px solid var(--glass-border-subtle);
+}
+
+.footer-copyright {
+	font-family: var(--glass-font-body);
+	font-size: 0.75rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--glass-on-surface-variant);
+}
+
+.footer-links p {
+	margin: 0;
+}
+
+.footer-links a {
+	font-family: var(--glass-font-body);
+	font-size: 0.75rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--glass-on-surface-variant);
+	text-decoration: none;
+	transition: color 0.3s;
+}
+
+.footer-links a:hover {
+	color: var(--glass-secondary);
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+
+.hero-section {
+	padding: 10rem 1.5rem 6rem;
+	max-width: 1280px;
+	margin: 0 auto;
+}
+
+.hero-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.375rem 1rem;
+	border-radius: 9999px;
+	background: var(--glass-secondary-container);
+	color: var(--glass-badge-text);
+	font-family: var(--glass-font-label);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	margin-bottom: 1.5rem;
+}
+
+.hero-title {
+	font-size: clamp(3rem, 6vw, 5.5rem);
+	font-weight: 700;
+	line-height: 1.05;
+	letter-spacing: -0.04em;
+	margin-bottom: 1.5rem;
+	max-width: 56rem;
+}
+
+.hero-subtitle {
+	font-size: clamp(1.125rem, 2vw, 1.5rem);
+	color: var(--glass-on-surface-variant);
+	max-width: 42rem;
+	line-height: 1.7;
+	font-weight: 400;
+	margin-bottom: 2rem;
+}
+
+.hero-buttons {
+	gap: 1rem;
+}
+
+.hero-buttons .btn-primary .wp-block-button__link {
+	background: linear-gradient(to right, var(--glass-btn-primary-from), var(--glass-btn-primary-to));
+	color: var(--glass-btn-primary-text);
+	border-radius: 1rem;
+	padding: 1rem 2rem;
+	font-weight: 700;
+	font-family: var(--glass-font-label);
+	font-size: 1.125rem;
+	box-shadow: 0 4px 20px var(--glass-btn-primary-shadow);
+	border: none;
+}
+
+.hero-buttons .btn-primary .wp-block-button__link:hover {
+	transform: scale(1.03);
+	box-shadow: 0 8px 30px var(--glass-btn-primary-shadow);
+}
+
+.hero-buttons .btn-secondary .wp-block-button__link {
+	background: var(--glass-surface-highest);
+	color: var(--glass-on-surface);
+	border-radius: 1rem;
+	padding: 1rem 2rem;
+	font-weight: 700;
+	font-family: var(--glass-font-label);
+	font-size: 1.125rem;
+	border: none;
+}
+
+.hero-buttons .btn-secondary .wp-block-button__link:hover {
+	background: var(--glass-surface-high);
+}
+
+/* ==========================================================================
+   Featured Post (front-page)
+   ========================================================================== */
+
+.featured-section {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 0 1.5rem 6rem;
+}
+
+.section-heading {
+	font-size: 2rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	margin-bottom: 2rem;
+}
+
+.featured-post-query .wp-block-post-template {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.featured-post-card {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	background: var(--glass-card-bg);
+	-webkit-backdrop-filter: blur(20px) saturate(180%);
+	backdrop-filter: blur(20px) saturate(180%);
+	border-radius: 2rem;
+	overflow: hidden;
+	border: 1px solid var(--glass-card-border);
+	box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+	position: relative;
+}
+
+.featured-post-card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 1px;
+	background: linear-gradient(135deg, var(--glass-gradient-border-start), var(--glass-gradient-border-mid), var(--glass-gradient-border-end));
+	-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	pointer-events: none;
+	opacity: 0.3;
+	transition: opacity 0.3s;
+	z-index: 1;
+}
+
+.featured-post-card:hover::before {
+	opacity: 0.6;
+}
+
+.featured-post-card .featured-post-image {
+	margin: 0;
+}
+
+.featured-post-card .featured-post-image figure {
+	margin: 0;
+	height: 100%;
+}
+
+/* Collapse to single column when no featured image */
+.featured-post-card:not(:has(.featured-post-image img)) {
+	grid-template-columns: 1fr;
+}
+
+.featured-post-card .featured-post-image:not(:has(img)) {
+	display: none;
+}
+
+.featured-post-card .featured-post-image img {
+	width: 100%;
+	height: 100%;
+	min-height: 400px;
+	object-fit: cover;
+}
+
+.featured-post-card .featured-post-content {
+	padding: 3rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 1rem;
+}
+
+.featured-post-meta {
+	gap: 1rem;
+	align-items: center;
+}
+
+.post-category-label {
+	font-family: var(--glass-font-label);
+	font-size: 0.625rem;
+	font-weight: 700;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	color: var(--glass-secondary);
+}
+
+.post-category-label a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.post-date-label {
+	font-family: var(--glass-font-label);
+	font-size: 0.75rem;
+	color: var(--glass-on-surface-variant);
+}
+
+.featured-post-title {
+	font-size: clamp(1.75rem, 3vw, 2.5rem);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	transition: color 0.3s;
+}
+
+.featured-post-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.featured-post-card:hover .featured-post-title {
+	color: var(--glass-primary);
+}
+
+.featured-post-excerpt {
+	font-size: 1.125rem;
+	color: var(--glass-on-surface-variant);
+	line-height: 1.7;
+}
+
+.featured-post-excerpt .wp-block-post-excerpt__excerpt {
+	margin: 0;
+}
+
+/* ==========================================================================
+   Recent Posts Grid (front-page)
+   ========================================================================== */
+
+.recent-section {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 0 1.5rem 6rem;
+}
+
+.section-header {
+	margin-bottom: 3rem;
+}
+
+.recent-posts-query .wp-block-post-template {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.post-card {
+	background: var(--glass-card-bg);
+	-webkit-backdrop-filter: blur(16px) saturate(180%);
+	backdrop-filter: blur(16px) saturate(180%);
+	border: 1px solid var(--glass-card-border);
+	border-radius: 1.5rem;
+	padding: 1.5rem;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.post-card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 1px;
+	background: linear-gradient(135deg, var(--glass-gradient-border-start), var(--glass-gradient-border-mid), var(--glass-gradient-border-end));
+	-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	pointer-events: none;
+	opacity: 0.2;
+	transition: opacity 0.3s;
+}
+
+.post-card:hover::before {
+	opacity: 0.5;
+}
+
+.post-card .post-card-image {
+	margin-bottom: 1.5rem;
+	border-radius: 0.75rem;
+	overflow: hidden;
+}
+
+.post-card .post-card-image figure {
+	margin: 0;
+}
+
+.post-card .post-card-image img {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	transition: transform 0.5s;
+}
+
+.post-card:hover .post-card-image img {
+	transform: scale(1.1);
+}
+
+.post-card .post-card-category {
+	font-family: var(--glass-font-label);
+	font-size: 0.625rem;
+	font-weight: 800;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	color: var(--glass-primary);
+	margin-bottom: 0.75rem;
+}
+
+.post-card .post-card-category a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.post-card .post-card-title {
+	font-size: 1.25rem;
+	font-weight: 700;
+	line-height: 1.3;
+	margin-bottom: 1rem;
+	transition: color 0.3s;
+}
+
+.post-card .post-card-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.post-card:hover .post-card-title {
+	color: var(--glass-primary);
+}
+
+.post-card .post-card-excerpt {
+	font-size: 0.875rem;
+	color: var(--glass-on-surface-variant);
+	line-height: 1.6;
+	flex-grow: 1;
+	margin-bottom: 1.5rem;
+}
+
+.post-card .post-card-excerpt .wp-block-post-excerpt__excerpt {
+	margin: 0;
+}
+
+.post-card .post-card-date {
+	font-family: var(--glass-font-label);
+	font-size: 0.625rem;
+	color: var(--glass-on-surface-variant);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--glass-border-subtle);
+	margin-top: auto;
+}
+
+/* ==========================================================================
+   Blog Listing (index / archive)
+   ========================================================================== */
+
+.blog-header {
+	max-width: 1024px;
+	margin: 0 auto;
+	padding: 10rem 1.5rem 4rem;
+}
+
+.blog-title {
+	font-size: clamp(3rem, 6vw, 5.5rem);
+	font-weight: 700;
+	letter-spacing: -0.04em;
+	margin-bottom: 1rem;
+}
+
+.blog-description {
+	font-size: 1.25rem;
+	color: var(--glass-on-surface-variant);
+	max-width: 36rem;
+	line-height: 1.7;
+}
+
+.blog-listing-query {
+	max-width: 896px;
+	margin: 0 auto;
+	padding: 0 1.5rem;
+}
+
+.blog-listing-query .wp-block-post-template {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 3rem;
+}
+
+.blog-article-card {
+	display: grid;
+	grid-template-columns: 16rem 1fr;
+	gap: 2rem;
+	background: var(--glass-card-bg);
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+	border-radius: 1rem;
+	border: 1px solid var(--glass-card-border);
+	padding: 1.5rem;
+	overflow: hidden;
+	position: relative;
+}
+
+.blog-article-card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 1px;
+	background: linear-gradient(135deg, var(--glass-gradient-border-start), var(--glass-gradient-border-mid), var(--glass-gradient-border-end));
+	-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	pointer-events: none;
+	opacity: 0.2;
+}
+
+/* Collapse to single column when no featured image */
+.blog-article-card:not(:has(.blog-card-image img)) {
+	grid-template-columns: 1fr;
+}
+
+.blog-article-card .blog-card-image:not(:has(img)) {
+	display: none;
+}
+
+.blog-article-card .blog-card-image {
+	border-radius: 0.5rem;
+	overflow: hidden;
+}
+
+.blog-article-card .blog-card-image figure {
+	margin: 0;
+	height: 100%;
+}
+
+.blog-article-card .blog-card-image img {
+	width: 100%;
+	height: 100%;
+	min-height: 200px;
+	object-fit: cover;
+	transition: transform 0.7s;
+}
+
+.blog-article-card:hover .blog-card-image img {
+	transform: scale(1.1);
+}
+
+.blog-card-content {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 0.75rem;
+}
+
+.blog-card-meta {
+	font-family: var(--glass-font-label);
+	font-size: 0.625rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.15em;
+	color: var(--glass-on-surface-variant);
+	gap: 1rem;
+	align-items: center;
+}
+
+.blog-card-meta .wp-block-post-terms a {
+	color: var(--glass-primary);
+	text-decoration: none;
+}
+
+.blog-card-content .wp-block-post-title {
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1.25;
+	transition: color 0.3s;
+}
+
+.blog-card-content .wp-block-post-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.blog-article-card:hover .wp-block-post-title {
+	color: var(--glass-primary);
+}
+
+.blog-card-content .wp-block-post-excerpt {
+	font-size: 0.875rem;
+	color: var(--glass-on-surface-variant);
+	line-height: 1.6;
+}
+
+.blog-card-content .wp-block-post-excerpt .wp-block-post-excerpt__excerpt {
+	margin: 0;
+}
+
+/* Pagination */
+.blog-pagination {
+	padding: 4rem 1.5rem;
+	max-width: 896px;
+	margin: 0 auto;
+}
+
+.blog-pagination .wp-block-query-pagination-numbers,
+.blog-pagination .wp-block-query-pagination-previous,
+.blog-pagination .wp-block-query-pagination-next {
+	font-family: var(--glass-font-headline);
+	font-weight: 600;
+}
+
+/* All page numbers and nav links get a consistent pill shape */
+.blog-pagination .wp-block-query-pagination a,
+.blog-pagination .wp-block-query-pagination-numbers span {
+	padding: 0.5rem 1rem;
+	border-radius: 9999px;
+	background: var(--glass-surface-high);
+	color: var(--glass-on-surface);
+	border: 1px solid var(--glass-border-subtle);
+	text-decoration: none;
+	display: inline-block;
+}
+
+.blog-pagination .wp-block-query-pagination a:hover {
+	background: var(--glass-primary);
+	color: var(--glass-on-primary);
+	border-color: var(--glass-primary);
+}
+
+.blog-pagination .wp-block-query-pagination-numbers .current {
+	background: var(--glass-primary);
+	color: var(--glass-on-primary);
+	border-color: var(--glass-primary);
+}
+
+/* ==========================================================================
+   Single Post
+   ========================================================================== */
+
+.single-post-main {
+	max-width: 800px;
+	margin: 0 auto;
+	padding: 10rem 1.5rem 4rem;
+}
+
+.single-post-header {
+	margin-bottom: 2.5rem;
+}
+
+.single-post-meta {
+	gap: 0.75rem;
+	align-items: center;
+	margin-bottom: 1.5rem;
+}
+
+/* Hide comma separators between pill-styled terms */
+.single-post-category {
+	font-size: 0;
+	display: flex;
+	gap: 0.375rem;
+	flex-wrap: wrap;
+}
+
+.single-post-category a {
+	display: inline-block;
+	padding: 0.25rem 0.75rem;
+	border-radius: 9999px;
+	background: var(--glass-secondary-container);
+	color: var(--glass-badge-text);
+	text-decoration: none;
+	font-family: var(--glass-font-label);
+	font-weight: 700;
+	font-size: 0.6875rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.single-post-date {
+	font-family: var(--glass-font-label);
+	font-size: 0.875rem;
+	color: var(--glass-on-surface-variant);
+}
+
+.single-post-title {
+	font-size: clamp(2.5rem, 5vw, 4rem);
+	font-weight: 700;
+	line-height: 1.05;
+	letter-spacing: -0.04em;
+	margin-bottom: 1.5rem;
+}
+
+/* Author + meta row */
+.single-post-author-row {
+	align-items: center;
+	margin-bottom: 2rem;
+}
+
+.single-post-author {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.single-post-author .wp-block-post-author__avatar img {
+	border-radius: 50%;
+	border: 1px solid var(--glass-border-subtle);
+	vertical-align: middle;
+}
+
+.single-post-author .wp-block-post-author__name {
+	font-weight: 600;
+	font-size: 0.875rem;
+}
+
+.single-post-author .wp-block-post-author__bio {
+	font-size: 0.75rem;
+	color: var(--glass-on-surface-variant);
+}
+
+.single-post-meta {
+	align-items: center;
+	margin-bottom: 2rem;
+}
+
+/* Hide featured image when body has .no-feature-image */
+body.no-feature-image .single-post-image {
+	display: none;
+}
+
+/* Featured image */
+.single-post-image {
+	margin-bottom: 3rem;
+	border-radius: 2rem;
+	overflow: hidden;
+	box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+.single-post-image figure {
+	margin: 0;
+}
+
+.single-post-image img {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+/* Post content */
+/* Tighter gap inside post content for reading flow */
+.wp-block-post-content > * + * {
+	margin-top: 1.5rem;
+}
+
+/* Zero blockGap for components with their own spacing */
+.site-header-fixed > *,
+.featured-post-content > *,
+.featured-post-meta > *,
+.blog-card-content > *,
+.blog-card-meta > *,
+.single-post-header > *,
+.single-post-author-row > *,
+.single-post-meta > *,
+.post-card > *,
+.comment-item > *,
+.footer-links > * {
+	margin-top: 0;
+}
+
+.single-post-main .wp-block-post-content {
+	font-size: 1.125rem;
+	line-height: 1.8;
+}
+
+/* Light mode only: a soft white backdrop behind the article text, so the
+   background glow does not run under the words. */
+html[data-theme="light"] .single-post-main .entry-content {
+	background-color: rgba(255, 255, 255, 0.5);
+	box-shadow: 0 0 50px 31px rgba(255, 255, 255, 0.5);
+}
+
+.single-post-main .wp-block-post-content h2 {
+	font-size: 1.875rem;
+	margin-top: 2rem;
+	margin-bottom: 2rem;
+}
+
+.single-post-main .wp-block-post-content h3 {
+	font-size: 1.5rem;
+	margin-top: 2.5rem;
+	margin-bottom: 0.75rem;
+}
+
+.single-post-main .wp-block-post-content strong {
+	font-weight: 600;
+	color: var(--glass-on-surface);
+}
+
+/* Blockquote — covers both wp:quote blocks and plain HTML blockquotes */
+blockquote,
+.wp-block-quote {
+	border-left: 4px solid var(--glass-secondary);
+	padding: 2rem;
+	margin: 2.5rem 0;
+	background: linear-gradient(to right, color-mix(in srgb, var(--glass-secondary) 5%, transparent), transparent);
+	border-radius: 0 1rem 1rem 0;
+	font-style: italic;
+	font-family: var(--glass-font-headline);
+	font-size: 1.5rem;
+	font-weight: 300;
+	line-height: 1.4;
+}
+
+blockquote cite,
+.wp-block-quote cite {
+	display: block;
+	margin-top: 1rem;
+	font-size: 0.75rem;
+	font-style: normal;
+	font-family: var(--glass-font-label);
+	text-transform: uppercase;
+	letter-spacing: 0.15em;
+	color: var(--glass-outline);
+}
+
+/* Code blocks */
+.wp-block-code {
+	background: var(--glass-code-bg);
+	border-radius: 1rem;
+	padding: 1.5rem;
+	overflow-x: auto;
+	border: 1px solid var(--glass-border-subtle);
+	font-size: 0.875rem;
+	line-height: 1.7;
+}
+
+.wp-block-code code {
+	color: var(--glass-code-text);
+	font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+/* Inline code (not inside pre/code blocks) */
+:not(pre) > code,
+:not(.wp-block-code) > code {
+	font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+	font-size: 0.875em;
+	background: var(--glass-surface-high);
+	color: var(--glass-primary);
+	padding: 0.15em 0.4em;
+	border-radius: 0.3em;
+	border: 1px solid var(--glass-border-subtle);
+}
+
+pre.wp-block-preformatted {
+	background: var(--glass-code-bg);
+	border-radius: 1rem;
+	padding: 1.5rem;
+	overflow-x: auto;
+	border: 1px solid var(--glass-border-subtle);
+	font-size: 0.875rem;
+	color: var(--glass-code-text);
+}
+
+/* Post navigation */
+.single-post-navigation {
+	margin-top: 4rem;
+	padding-top: 2rem;
+	border-top: 1px solid var(--glass-border-subtle);
+	gap: 1rem;
+}
+
+.single-post-navigation.wp-block-group {
+	flex-wrap: nowrap;
+}
+
+.single-post-navigation .wp-block-post-navigation-link {
+	box-sizing: border-box;
+	flex: 0 1 calc(50% - 0.5rem);
+	min-width: 0;
+	max-width: calc(50% - 0.5rem);
+	padding: 1.5rem;
+	border-radius: 1.5rem;
+	background: var(--glass-surface-low);
+	border: 1px solid var(--glass-border-subtle);
+	transition: background 0.3s;
+}
+
+.single-post-navigation .wp-block-post-navigation-link:empty {
+	display: none;
+}
+
+.single-post-navigation .wp-block-post-navigation-link:hover {
+	background: var(--glass-surface-high);
+}
+
+.single-post-navigation .wp-block-post-navigation-link .post-navigation-link__label {
+	font-family: var(--glass-font-label);
+	font-size: 0.625rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.15em;
+	color: var(--glass-on-surface-variant);
+	display: block;
+	margin-bottom: 0.5rem;
+}
+
+.single-post-navigation .wp-block-post-navigation-link a {
+	font-family: var(--glass-font-headline);
+	font-weight: 700;
+	font-size: 1.125rem;
+	color: var(--glass-on-surface);
+	text-decoration: none;
+	transition: color 0.3s;
+	display: block;
+}
+
+.single-post-navigation .post-navigation-link__title {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+}
+
+.single-post-navigation .wp-block-post-navigation-link:hover a {
+	color: var(--glass-primary);
+}
+
+.single-post-navigation .nav-next {
+	text-align: right;
+}
+
+/* Comments */
+.single-comments {
+	margin-top: 2rem;
+}
+
+.single-comments .wp-block-comments-title {
+	font-family: var(--glass-font-headline);
+	font-size: 1.5rem;
+	font-weight: 700;
+	margin-bottom: 2.5rem;
+}
+
+.comment-item {
+	gap: 1rem;
+	padding: 1.5rem;
+	border-radius: 1rem;
+	background: var(--glass-surface-low);
+	border: 1px solid var(--glass-border-subtle);
+	margin-bottom: 1.5rem;
+	align-items: flex-start;
+}
+
+.comment-item .wp-block-avatar {
+	flex-shrink: 0;
+	margin-top: 0.125rem;
+}
+
+.comment-item .wp-block-avatar img {
+	border-radius: 50%;
+	width: 2.5rem;
+	height: 2.5rem;
+}
+
+/* Comment body — name + date inline, then content */
+.comment-item > .wp-block-group {
+	flex: 1;
+	min-width: 0;
+}
+
+.comment-item .wp-block-comment-author-name {
+	font-weight: 600;
+	font-size: 0.875rem;
+	display: inline;
+}
+
+.comment-item .wp-block-comment-date {
+	font-size: 0.75rem;
+	color: var(--glass-on-surface-variant);
+	display: inline;
+	margin-left: 0.5rem;
+}
+
+.comment-item .wp-block-comment-date a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.comment-item .wp-block-comment-content {
+	font-size: 0.9375rem;
+	color: var(--glass-on-surface);
+	line-height: 1.6;
+	margin-top: 0.5rem;
+}
+
+.comment-item .wp-block-comment-content p {
+	margin: 0;
+}
+
+.comment-item .wp-block-comment-reply-link {
+	margin-top: 0.5rem;
+}
+
+.comment-item .wp-block-comment-reply-link a {
+	font-family: var(--glass-font-label);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: var(--glass-primary);
+	text-decoration: none;
+}
+
+/* Comment form */
+.wp-block-post-comments-form textarea,
+.wp-block-post-comments-form input[type="text"],
+.wp-block-post-comments-form input[type="email"],
+.wp-block-post-comments-form input[type="url"] {
+	background: var(--glass-surface-low);
+	border: 1px solid var(--glass-border-subtle);
+	border-radius: 0.75rem;
+	padding: 0.75rem 1rem;
+	color: var(--glass-on-surface);
+	font-family: var(--glass-font-body);
+}
+
+.wp-block-post-comments-form textarea:focus,
+.wp-block-post-comments-form input:focus {
+	outline: none;
+	border-color: var(--glass-primary);
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--glass-primary) 20%, transparent);
+}
+
+.wp-block-post-comments-form .form-submit input[type="submit"] {
+	background: var(--glass-surface-high);
+	color: var(--glass-on-surface);
+	border: none;
+	border-radius: 9999px;
+	padding: 0.75rem 2rem;
+	font-family: var(--glass-font-label);
+	font-weight: 700;
+	font-size: 0.875rem;
+	cursor: pointer;
+}
+
+.wp-block-post-comments-form .form-submit input[type="submit"]:hover {
+	background: var(--glass-primary);
+	color: var(--glass-on-primary);
+}
+
+.comment-notes,
+.comment-form-cookies-consent {
+	font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   Page Template
+   ========================================================================== */
+
+.page-main {
+	max-width: 680px;
+	margin: 0 auto;
+	padding: 10rem 1.5rem 4rem;
+}
+
+.page-title {
+	font-size: clamp(2.5rem, 5vw, 4rem);
+	font-weight: 700;
+	letter-spacing: -0.04em;
+	margin-bottom: 2rem;
+}
+
+/* ==========================================================================
+   404 Page
+   ========================================================================== */
+
+.four-oh-four {
+	max-width: 680px;
+	margin: 0 auto;
+	padding: 12rem 1.5rem 6rem;
+	text-align: center;
+}
+
+.four-oh-four-code {
+	font-size: clamp(6rem, 15vw, 12rem);
+	font-weight: 800;
+	letter-spacing: -0.06em;
+	line-height: 1;
+	margin-bottom: 1rem;
+}
+
+.four-oh-four-title {
+	font-size: 2rem;
+	font-weight: 700;
+	margin-bottom: 1rem;
+}
+
+.four-oh-four-text {
+	font-size: 1.125rem;
+	color: var(--glass-on-surface-variant);
+	margin-bottom: 2rem;
+}
+
+.four-oh-four .wp-block-button__link {
+	background: linear-gradient(to right, var(--glass-btn-primary-from), var(--glass-btn-primary-to));
+	color: var(--glass-btn-primary-text);
+	border-radius: 9999px;
+	padding: 1rem 2rem;
+	font-weight: 700;
+	font-family: var(--glass-font-label);
+	border: none;
+}
+
+/* ==========================================================================
+   Archive Template
+   ========================================================================== */
+
+.archive-header {
+	max-width: 1024px;
+	margin: 0 auto;
+	padding: 10rem 1.5rem 3rem;
+}
+
+.archive-title {
+	font-size: clamp(2.5rem, 5vw, 4rem);
+	font-weight: 700;
+	letter-spacing: -0.04em;
+	margin-bottom: 1rem;
+}
+
+.archive-description {
+	font-size: 1.125rem;
+	color: var(--glass-on-surface-variant);
+	line-height: 1.6;
+}
+
+/* ==========================================================================
+   Style Guide Page
+   ========================================================================== */
+
+.styleguide-hero {
+	margin-bottom: 4rem;
+}
+
+.styleguide-badge {
+	display: inline-block;
+	padding: 0.375rem 1rem;
+	border-radius: 9999px;
+	background: var(--glass-secondary-container);
+	color: var(--glass-secondary);
+	font-family: var(--glass-font-label);
+	font-size: 0.625rem;
+	font-weight: 700;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	margin-bottom: 1.5rem;
+}
+
+.styleguide-hero-title {
+	font-size: clamp(3.5rem, 7vw, 5.5rem);
+	font-weight: 700;
+	letter-spacing: -0.04em;
+	line-height: 0.95;
+	margin-bottom: 1.5rem;
+}
+
+.styleguide-hero-title em {
+	color: var(--glass-primary);
+}
+
+.styleguide-section {
+	margin-bottom: 5rem;
+}
+
+.styleguide-section-header {
+	border-bottom: 1px solid var(--glass-border-subtle);
+	padding-bottom: 1rem;
+	margin-bottom: 3rem;
+	align-items: flex-end;
+}
+
+.styleguide-section-title {
+	font-size: 2.25rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	margin: 0;
+}
+
+.styleguide-section-label {
+	font-family: var(--glass-font-label);
+	font-size: 0.625rem;
+	font-weight: 700;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	color: var(--glass-outline);
+	white-space: nowrap;
+	margin: 0;
+}
+
+/* Glass panel */
+.glass-panel {
+	background: var(--glass-card-bg);
+	-webkit-backdrop-filter: blur(20px) saturate(180%);
+	backdrop-filter: blur(20px) saturate(180%);
+	border: 1px solid var(--glass-card-border);
+	border-radius: 1.5rem;
+	padding: 2rem;
+}
+
+/* Font showcase */
+.font-showcase-name {
+	font-size: 3rem;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+	margin-bottom: 0.5rem;
+}
+
+.font-showcase-label {
+	font-family: var(--glass-font-headline);
+	font-size: 1.25rem;
+	font-weight: 500;
+	margin-bottom: 0.25rem;
+}
+
+.font-showcase-label-primary {
+	color: var(--glass-primary);
+}
+
+.font-showcase-label-secondary {
+	color: var(--glass-secondary);
+}
+
+/* Type scale inside glass panel */
+.type-scale-row {
+	border-bottom: 1px solid var(--glass-border-subtle);
+	padding: 1rem 0;
+	align-items: baseline;
+	gap: 2rem;
+}
+
+.type-scale-row:last-child {
+	border-bottom: none;
+}
+
+.type-scale-label {
+	font-family: var(--glass-font-label);
+	font-size: 0.625rem;
+	color: var(--glass-outline);
+	width: 3rem;
+	flex-shrink: 0;
+	margin: 0;
+}
+
+.type-scale-sample-h1 {
+	font-size: clamp(1.5rem, 3vw, 3rem);
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	margin: 0;
+}
+
+.type-scale-sample-h2 {
+	font-size: 2rem;
+	font-weight: 500;
+	margin: 0;
+}
+
+.type-scale-sample-body {
+	font-size: 1.125rem;
+	color: var(--glass-on-surface-variant);
+	margin: 0;
+}
+
+.type-scale-sample-mono {
+	font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+	font-size: 0.875rem;
+	background: var(--glass-surface-container);
+	padding: 0.25rem 0.5rem;
+	border-radius: 0.25rem;
+	color: var(--glass-primary);
+	margin: 0;
+}
+
+/* Color swatches */
+.color-swatch {
+	aspect-ratio: 1;
+	border-radius: 1.5rem;
+	padding: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+
+.color-swatch-primary {
+	background: var(--glass-primary);
+	color: var(--glass-on-primary);
+	box-shadow: 0 8px 24px color-mix(in srgb, var(--glass-primary) 20%, transparent);
+}
+
+.color-swatch-secondary {
+	background: var(--glass-secondary);
+	color: var(--glass-on-secondary);
+	box-shadow: 0 8px 24px color-mix(in srgb, var(--glass-secondary) 20%, transparent);
+}
+
+.color-swatch-surface {
+	background: var(--glass-surface-lowest);
+	color: var(--glass-on-surface);
+	border: 1px solid var(--glass-border-subtle);
+	position: relative;
+	overflow: hidden;
+}
+
+.color-swatch-surface::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(135deg, rgba(255,255,255,0.4), transparent);
+}
+
+.color-swatch-bg {
+	background: var(--glass-bg);
+	color: var(--glass-on-surface);
+	border: 1px solid var(--glass-border-subtle);
+}
+
+.color-swatch .swatch-name {
+	font-weight: 700;
+	font-size: 0.875rem;
+	position: relative;
+	z-index: 1;
+}
+
+.color-swatch .swatch-hex {
+	font-size: 0.6875rem;
+	opacity: 0.7;
+	text-transform: uppercase;
+	position: relative;
+	z-index: 1;
+}
+
+/* Component showcase */
+.component-showcase {
+	background: var(--glass-surface-container);
+	border-radius: 1.5rem;
+	padding: 3rem;
+	position: relative;
+	overflow: hidden;
+}
+
+.component-showcase::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 12rem;
+	height: 12rem;
+	background: var(--glass-primary);
+	border-radius: 50%;
+	filter: blur(60px);
+	opacity: 0.3;
+}
+
+.component-showcase::after {
+	content: "";
+	position: absolute;
+	top: 25%;
+	right: 25%;
+	width: 8rem;
+	height: 8rem;
+	background: var(--glass-secondary);
+	border-radius: 50%;
+	filter: blur(60px);
+	opacity: 0.3;
+}
+
+.component-showcase .glass-panel {
+	position: relative;
+	z-index: 1;
+	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Pill navigation demo */
+.pill-nav-demo {
+	display: inline-flex;
+	gap: 0.25rem;
+	padding: 0.25rem;
+	background: var(--glass-surface-low);
+	border-radius: 9999px;
+}
+
+.pill-nav-demo span {
+	padding: 0.375rem 1rem;
+	border-radius: 9999px;
+	font-family: var(--glass-font-label);
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+.pill-active {
+	background: var(--glass-surface-lowest);
+	color: var(--glass-primary);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.pill-default {
+	color: var(--glass-outline-variant);
+}
+
+/* Code block with window chrome */
+.code-window {
+	background: var(--glass-code-bg);
+	border-radius: 1rem;
+	overflow: hidden;
+	box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+
+.code-window-bar {
+	padding: 0.75rem 1.5rem;
+	border-bottom: 1px solid var(--glass-border-subtle);
+	align-items: center;
+}
+
+.code-window-dots {
+	display: flex;
+	gap: 0.375rem;
+}
+
+.code-dot {
+	width: 0.625rem;
+	height: 0.625rem;
+	border-radius: 50%;
+	display: inline-block;
+}
+
+.code-dot-red { background: var(--glass-error); }
+.code-dot-teal { background: var(--glass-primary-container); }
+.code-dot-purple { background: var(--glass-tertiary); }
+
+.code-window-filename {
+	font-family: var(--glass-font-label);
+	font-size: 0.625rem;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	color: var(--glass-outline-variant);
+	margin: 0;
+}
+
+/* ==========================================================================
+   WordPress Block Overrides
+   ========================================================================== */
+
+.wp-block-button__link {
+	font-family: var(--glass-font-label);
+}
+
+.wp-block-image img {
+	border-radius: 0.75rem;
+}
+
+.wp-block-image figure {
+	margin: 0;
+}
+
+.wp-block-separator {
+	border-color: var(--glass-border-subtle);
+	opacity: 1;
+}
+
+.wp-block-list {
+	color: var(--glass-on-surface-variant);
+}
+
+.wp-block-table table {
+	border-color: var(--glass-border-subtle);
+}
+
+.wp-block-table th,
+.wp-block-table td {
+	border-color: var(--glass-border-subtle);
+	padding: 0.75rem 1rem;
+}
+
+.wp-block-cover {
+	border-radius: 1rem;
+	overflow: hidden;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 768px) {
+	.site-header-pill {
+		gap: 1rem;
+		padding: 0.5rem 1rem;
+	}
+
+	/* Let WP's built-in overlay/hamburger menu handle mobile nav */
+
+	.hero-section {
+		padding-top: 7rem;
+	}
+
+	.featured-post-card {
+		grid-template-columns: 1fr;
+	}
+
+	.featured-post-card .featured-post-image img {
+		min-height: 250px;
+	}
+
+	.featured-post-card .featured-post-content {
+		padding: 2rem;
+	}
+
+	.blog-article-card {
+		grid-template-columns: 1fr;
+	}
+
+	.blog-article-card .blog-card-image img {
+		aspect-ratio: 16 / 9;
+		min-height: unset;
+	}
+
+	.blog-header {
+		padding-top: 7rem;
+	}
+
+	.single-post-main {
+		padding-top: 7rem;
+	}
+
+	.single-post-navigation {
+		flex-direction: column;
+	}
+
+	.single-post-navigation .wp-block-post-navigation-link {
+		flex: none;
+		max-width: none;
+	}
+
+	.single-post-navigation .nav-next {
+		text-align: left;
+	}
+
+	.page-main {
+		padding-top: 7rem;
+	}
+
+	.four-oh-four {
+		padding-top: 8rem;
+	}
+
+	.archive-header {
+		padding-top: 7rem;
+	}
+
+	.site-footer {
+		flex-direction: column;
+		text-align: center;
+		gap: 1.5rem;
+	}
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+	.recent-posts-query .wp-block-post-template.is-layout-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stitch Glass | Design System Style Guide</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#000000",
+                        "secondary-dim": "#c500e6",
+                        "on-background": "#ecedf6",
+                        "tertiary-dim": "#834fff",
+                        "outline-variant": "#45484f",
+                        "on-secondary-container": "#fff5fa",
+                        "on-secondary": "#3c0048",
+                        "on-tertiary-fixed": "#1d0054",
+                        "surface-tint": "#81ecff",
+                        "tertiary-container": "#6d23f9",
+                        "inverse-surface": "#f9f9ff",
+                        "surface-container-highest": "#22262f",
+                        "surface-container-high": "#1c2028",
+                        "on-tertiary": "#270069",
+                        "on-error": "#490013",
+                        "outline": "#73757d",
+                        "background": "#0b0e14",
+                        "on-primary-fixed-variant": "#005762",
+                        "primary-fixed-dim": "#00d4ec",
+                        "error-container": "#a70138",
+                        "surface": "#0b0e14",
+                        "secondary-fixed-dim": "#f7a8ff",
+                        "secondary-container": "#a100bd",
+                        "tertiary": "#a98bff",
+                        "inverse-on-surface": "#52555c",
+                        "on-primary-container": "#004d57",
+                        "surface-dim": "#0b0e14",
+                        "surface-container-low": "#10131a",
+                        "on-primary": "#005762",
+                        "surface-container": "#161a21",
+                        "on-tertiary-fixed-variant": "#4400aa",
+                        "surface-variant": "#22262f",
+                        "surface-bright": "#282c36",
+                        "on-secondary-fixed-variant": "#8b00a3",
+                        "primary-dim": "#00d4ec",
+                        "on-primary-fixed": "#003840",
+                        "secondary": "#e966ff",
+                        "error-dim": "#d73357",
+                        "tertiary-fixed-dim": "#ae91ff",
+                        "inverse-primary": "#006976",
+                        "tertiary-fixed": "#bba2ff",
+                        "secondary-fixed": "#fbbdff",
+                        "primary-container": "#00e3fd",
+                        "primary-fixed": "#00e3fd",
+                        "on-surface-variant": "#a9abb3",
+                        "primary": "#81ecff",
+                        "on-error-container": "#ffb2b9",
+                        "on-secondary-fixed": "#5d006e",
+                        "on-tertiary-container": "#fcf5ff",
+                        "on-surface": "#ecedf6",
+                        "error": "#ff6e84"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "interface": ["Space Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-border-gradient {
+            background: linear-gradient(var(--surface-container-high), var(--surface-container-high)) padding-box,
+                        linear-gradient(to bottom right, rgba(129, 236, 255, 0.4), rgba(233, 102, 255, 0.4)) border-box;
+            border: 1px solid transparent;
+        }
+        .glow-blob {
+            filter: blur(120px);
+            position: absolute;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary-container">
+<!-- Background Glow Elements -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+<div class="glow-blob w-[500px] h-[500px] bg-primary/20 top-[-10%] left-[-5%] rounded-full"></div>
+<div class="glow-blob w-[600px] h-[600px] bg-secondary/10 bottom-[-10%] right-[-5%] rounded-full"></div>
+<div class="glow-blob w-[400px] h-[400px] bg-tertiary/15 top-[30%] right-[10%] rounded-full"></div>
+</div>
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-slate-950/60 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(236,237,246,0.06)]">
+<div class="max-w-7xl mx-auto flex justify-between items-center px-8 py-4">
+<div class="text-2xl font-['Plus_Jakarta_Sans'] font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-purple-500">Stitch Glass</div>
+<div class="hidden md:flex gap-8 items-center font-['Plus_Jakarta_Sans'] font-bold tracking-tight">
+<a class="text-cyan-400 border-b-2 border-cyan-400 pb-1" href="#">Guidelines</a>
+<a class="text-slate-400 hover:text-slate-100 transition-colors" href="#">Tokens</a>
+<a class="text-slate-400 hover:text-slate-100 transition-colors" href="#">Components</a>
+<a class="text-slate-400 hover:text-slate-100 transition-colors" href="#">Showcase</a>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-bold hover:scale-95 transition-all duration-200">Sign In</button>
+</div>
+</nav>
+<div class="flex pt-20">
+<!-- Sidebar Navigation -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-5rem)] w-64 p-6 border-r border-white/10 bg-slate-950/40 backdrop-blur-2xl sticky top-20 rounded-r-3xl">
+<div class="mb-10">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary/30">
+<img alt="System Architect" data-alt="System Architect portrait, clean professional headshot with soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeFxyBbFDeebdYns8KZIB-kDlxnYMlAHXgG4nwVF2eT4AwWdUdKKC7HzB0LNuYkupnuReEiEi1i0hZ4U81X4aRiPye_WF63x0uNXK3ca5w6X2YMKBwoUyOeGX2QX8VZbZd1LE696Owl7PDLGYy-UI2_Fgwm8Ob0fh7WL7NN56HZUoBUy_Z1gWX_NC8PWGVFBkeE6buDf_5gTer10T-bzzZMS9OsIWTr9v3jAta_CGMsl3EgTNx-20WSDz9XthvT0SahIWQAiLJ9eN3"/>
+</div>
+<div>
+<h3 class="text-white font-['Plus_Jakarta_Sans'] font-extrabold text-sm uppercase tracking-wider">Design System</h3>
+<p class="text-slate-500 text-[10px]">v2.4 Ethereal Lab</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-2 flex-grow font-['Inter'] text-sm tracking-wide">
+<a class="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 text-white font-semibold rounded-xl hover:translate-x-1 transition-transform duration-200" href="#typography">
+<span class="material-symbols-outlined text-purple-400">fingerprint</span> Identity
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-300 hover:translate-x-1 transition-transform duration-200" href="#colors">
+<span class="material-symbols-outlined">palette</span> Color
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-300 hover:translate-x-1 transition-transform duration-200" href="#glass">
+<span class="material-symbols-outlined">auto_awesome</span> Motion
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-300 hover:translate-x-1 transition-transform duration-200" href="#components">
+<span class="material-symbols-outlined">grid_view</span> Layout
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-300 hover:translate-x-1 transition-transform duration-200" href="#wordpress">
+<span class="material-symbols-outlined">layers</span> Elevation
+                </a>
+</nav>
+<div class="mt-auto flex flex-col gap-2 pt-6 border-t border-white/10">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-slate-300 text-xs" href="#">
+<span class="material-symbols-outlined text-base">settings</span> Settings
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-slate-300 text-xs" href="#">
+<span class="material-symbols-outlined text-base">menu_book</span> Documentation
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 px-8 py-12 max-w-6xl">
+<!-- Hero Header -->
+<header class="mb-20">
+<span class="font-['Inter'] text-xs uppercase tracking-[0.2em] text-primary mb-4 block">The Ethereal Lab</span>
+<h1 class="font-headline font-extrabold text-7xl md:text-8xl tracking-tighter text-on-surface leading-none mb-6">
+                    Luminous <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Depth.</span>
+</h1>
+<p class="text-xl text-on-surface-variant max-w-2xl font-body leading-relaxed">
+                    A technical reference for building atmospheric, glassmorphic WordPress themes. Reject the static. Embrace the fluid.
+                </p>
+</header>
+<!-- 1. Typography Section -->
+<section class="mb-32" id="typography">
+<h2 class="text-sm font-label uppercase tracking-[0.3em] text-outline mb-12 border-b border-outline-variant/30 pb-4">01. Typography Scale</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+<div class="space-y-8">
+<div>
+<span class="text-[10px] text-outline block mb-2 font-label">H1 - Plus Jakarta Sans Bold / 4rem</span>
+<h1 class="text-6xl font-headline font-bold text-white tracking-tight">Display Header</h1>
+</div>
+<div>
+<span class="text-[10px] text-outline block mb-2 font-label">H2 - Plus Jakarta Sans Bold / 3rem</span>
+<h2 class="text-4xl font-headline font-bold text-white tracking-tight">Section Headline</h2>
+</div>
+<div>
+<span class="text-[10px] text-outline block mb-2 font-label">H3 - Plus Jakarta Sans Bold / 2rem</span>
+<h3 class="text-2xl font-headline font-bold text-white tracking-tight">Component Title</h3>
+</div>
+</div>
+<div class="space-y-8">
+<div>
+<span class="text-[10px] text-outline block mb-2 font-label">Body - Space Grotesk / 1rem</span>
+<p class="font-interface text-base text-on-surface-variant leading-relaxed">
+                                Space Grotesk provides the mathematical precision needed for readability on glass surfaces. The Stitch Glass design system leverages high contrast to ensure clarity amidst the ethereal light effects.
+                            </p>
+</div>
+<div>
+<span class="text-[10px] text-outline block mb-2 font-label">Small Label - Space Grotesk / 0.75rem</span>
+<p class="font-interface text-xs uppercase tracking-widest text-primary">System Information Label</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Color Palette -->
+<section class="mb-32" id="colors">
+<h2 class="text-sm font-label uppercase tracking-[0.3em] text-outline mb-12 border-b border-outline-variant/30 pb-4">02. Color Tokens</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Dark Mode Palette -->
+<div class="space-y-6">
+<h3 class="font-headline font-bold text-white text-lg">Rich Midnight (Dark)</h3>
+<div class="grid grid-cols-3 gap-4">
+<div class="flex flex-col gap-2">
+<div class="h-24 w-full bg-surface rounded-2xl border border-white/5"></div>
+<span class="text-[10px] font-mono text-outline">#0B0E14</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="h-24 w-full bg-primary rounded-2xl"></div>
+<span class="text-[10px] font-mono text-outline">#81ECFF</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="h-24 w-full bg-secondary rounded-2xl"></div>
+<span class="text-[10px] font-mono text-outline">#E966FF</span>
+</div>
+</div>
+</div>
+<!-- Light Mode Palette Concept -->
+<div class="space-y-6">
+<h3 class="font-headline font-bold text-white text-lg">Luminous White (Light)</h3>
+<div class="grid grid-cols-3 gap-4">
+<div class="flex flex-col gap-2">
+<div class="h-24 w-full bg-[#FFFFFF] rounded-2xl border border-black/5 shadow-sm"></div>
+<span class="text-[10px] font-mono text-outline">#FFFFFF</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="h-24 w-full bg-primary-dim rounded-2xl"></div>
+<span class="text-[10px] font-mono text-outline">#00D4EC</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="h-24 w-full bg-[#2B59FF] rounded-2xl"></div>
+<span class="text-[10px] font-mono text-outline">#2B59FF</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Glassmorphism & Borders -->
+<section class="mb-32" id="glass">
+<h2 class="text-sm font-label uppercase tracking-[0.3em] text-outline mb-12 border-b border-outline-variant/30 pb-4">03. Glass &amp; Depth</h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="relative p-12 glass-border-gradient rounded-[2rem] bg-surface-container/60 backdrop-blur-2xl">
+<div class="absolute -top-6 -right-6 w-24 h-24 bg-primary/30 blur-3xl"></div>
+<div class="absolute -bottom-6 -left-6 w-24 h-24 bg-secondary/30 blur-3xl"></div>
+<div class="relative z-10 space-y-4">
+<div class="w-12 h-1 bg-gradient-to-r from-primary to-secondary rounded-full"></div>
+<h4 class="text-2xl font-headline font-bold text-white">The Signature Card</h4>
+<p class="text-on-surface-variant font-body">Floating panels use backdrop-filter: blur(16px) combined with a tonal gradient border to achieve depth without traditional shadows.</p>
+</div>
+</div>
+<div class="space-y-6">
+<div class="p-6 bg-surface-container-low border border-white/5 rounded-xl">
+<h5 class="text-primary font-mono text-xs mb-3">.ghost-border</h5>
+<p class="text-sm text-outline-variant">outline_variant @ 15% opacity. Defines edges without trapping content in boxes.</p>
+</div>
+<div class="p-6 bg-surface-container-low border border-white/5 rounded-xl">
+<h5 class="text-secondary font-mono text-xs mb-3">.backdrop-blur</h5>
+<p class="text-sm text-outline-variant">Constants: blur(16px) for standard, blur(24px) for high-impact navigation shells.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. UI Components -->
+<section class="mb-32" id="components">
+<h2 class="text-sm font-label uppercase tracking-[0.3em] text-outline mb-12 border-b border-outline-variant/30 pb-4">04. UI Components</h2>
+<div class="space-y-12">
+<!-- Buttons -->
+<div class="flex flex-wrap gap-6 items-center">
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary-container px-8 py-3 rounded-full font-headline font-bold hover:opacity-90 transition-all">Primary Action</button>
+<button class="px-8 py-3 rounded-full border border-primary/40 bg-surface-container-high/40 backdrop-blur-md text-primary font-headline font-bold hover:bg-primary/5 transition-all">Secondary Glass</button>
+<button class="px-8 py-3 rounded-full text-white font-headline font-bold hover:text-primary transition-all flex items-center gap-2">
+<span>Ghost Action</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Forms & Pills -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="space-y-4">
+<label class="text-xs font-label text-outline ml-4">Input Focus State</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded-xl px-6 py-4 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40 text-on-surface transition-all" placeholder="Enter parameters..." type="text"/>
+</div>
+<div class="space-y-4">
+<label class="text-xs font-label text-outline ml-4">Navigation Pills</label>
+<div class="flex gap-2 p-2 bg-surface-container-high/40 rounded-full w-fit backdrop-blur-lg border border-white/5">
+<span class="bg-primary text-on-primary-container px-4 py-1 rounded-full text-xs font-bold">Active</span>
+<span class="text-outline px-4 py-1 rounded-full text-xs font-medium hover:text-white cursor-pointer">Default</span>
+<span class="text-outline px-4 py-1 rounded-full text-xs font-medium hover:text-white cursor-pointer">Hover</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. WordPress Blocks -->
+<section class="mb-32" id="wordpress">
+<h2 class="text-sm font-label uppercase tracking-[0.3em] text-outline mb-12 border-b border-outline-variant/30 pb-4">05. WordPress Blocks</h2>
+<div class="space-y-12">
+<!-- Blockquote -->
+<blockquote class="pl-8 border-l-4 border-primary italic text-2xl font-headline text-on-surface py-4">
+                        "The Ethereal Lab is not just a style; it's a window into the digital future of atmospheric interfaces."
+                        <cite class="block mt-4 text-sm font-interface text-outline not-italic">— Lead Architect</cite>
+</blockquote>
+<!-- Code Block -->
+<div class="relative rounded-2xl overflow-hidden glass-border-gradient">
+<div class="flex items-center justify-between px-6 py-3 bg-surface-container-highest/80 border-b border-white/10">
+<span class="text-[10px] font-mono text-outline">style.css</span>
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-red-500/30"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-yellow-500/30"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-green-500/30"></div>
+</div>
+</div>
+<pre class="p-8 bg-surface-container-low/90 text-sm font-mono text-primary-container/80 leading-relaxed overflow-x-auto"><code>.wp-block-glass-card {
+  backdrop-filter: blur(24px);
+  background: rgba(22, 26, 33, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}</code></pre>
+</div>
+<!-- Lists -->
+<ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<li class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low border border-white/5 hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-on-surface-variant font-interface">Fully responsive CSS grid layouts</span>
+</li>
+<li class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low border border-white/5 hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-on-surface-variant font-interface">Gutenberg block-ready utility classes</span>
+</li>
+<li class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low border border-white/5 hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-on-surface-variant font-interface">SVG masking for organic glow effects</span>
+</li>
+<li class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low border border-white/5 hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-on-surface-variant font-interface">Advanced typography scale for H1-H6</span>
+</li>
+</ul>
+</div>
+</section>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-slate-950 w-full py-12 border-t border-white/5">
+<div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8 font-['Inter'] text-xs uppercase tracking-[0.2em]">
+<p class="text-slate-600">© 2024 Stitch Glass Design System. Built for the Ethereal Lab.</p>
+<div class="flex gap-12">
+<a class="text-slate-600 hover:text-cyan-400 transition-colors" href="#">Privacy Policy</a>
+<a class="text-slate-600 hover:text-cyan-400 transition-colors" href="#">Terms of Service</a>
+<a class="text-slate-600 hover:text-cyan-400 transition-colors" href="#">Github</a>
+<a class="text-slate-600 hover:text-cyan-400 transition-colors" href="#">Figma Community</a>
+</div>
+</div>
+</footer>
+</body></html>

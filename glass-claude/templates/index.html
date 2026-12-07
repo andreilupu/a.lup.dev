@@ -1,0 +1,68 @@
+<!-- wp:template-part {"slug":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group">
+
+<!-- wp:group {"className":"blog-header","layout":{"type":"default"}} -->
+<div class="wp-block-group blog-header">
+
+<!-- wp:heading {"level":1,"className":"blog-title"} -->
+<h1 class="wp-block-heading blog-title">Writing<span class="gradient-text">.</span></h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"blog-description"} -->
+<p class="blog-description">Reflections on backend engineering, WordPress architecture, and the future of AI-assisted development.</p>
+<!-- /wp:paragraph -->
+
+</div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":3,"query":{"perPage":10,"postType":"post","inherit":true},"className":"blog-listing-query"} -->
+<div class="wp-block-query blog-listing-query">
+
+<!-- wp:post-template {"className":"blog-listing-posts"} -->
+
+<!-- wp:group {"className":"blog-article-card","layout":{"type":"default"}} -->
+<div class="wp-block-group blog-article-card">
+
+<!-- wp:post-featured-image {"isLink":true,"className":"blog-card-image"} /-->
+
+<!-- wp:group {"className":"blog-card-content","layout":{"type":"default"}} -->
+<div class="wp-block-group blog-card-content">
+
+<!-- wp:group {"className":"blog-card-meta","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group blog-card-meta">
+<!-- wp:post-date /-->
+<!-- wp:post-terms {"term":"category"} /-->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:post-title {"level":2,"isLink":true} /-->
+
+<!-- wp:post-excerpt /-->
+
+</div>
+<!-- /wp:group -->
+
+</div>
+<!-- /wp:group -->
+
+<!-- /wp:post-template -->
+
+<!-- wp:group {"className":"blog-pagination","layout":{"type":"default"}} -->
+<div class="wp-block-group blog-pagination">
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+</div>
+<!-- /wp:group -->
+
+</div>
+<!-- /wp:query -->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","area":"footer"} /-->

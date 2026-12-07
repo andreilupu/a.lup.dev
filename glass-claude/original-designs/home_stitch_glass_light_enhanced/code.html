@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Manrope:wght@200..800&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#652fe7",
+                    "secondary-fixed-dim": "#cabaff",
+                    "inverse-on-surface": "#9a9d9f",
+                    "tertiary-container": "#ff8eaf",
+                    "on-primary-fixed": "#003842",
+                    "on-secondary": "#f7f0ff",
+                    "secondary-fixed": "#d8caff",
+                    "background": "#f5f7f9",
+                    "surface": "#f5f7f9",
+                    "tertiary-fixed": "#ff8eaf",
+                    "inverse-surface": "#0b0f10",
+                    "on-error": "#ffefee",
+                    "surface-bright": "#f5f7f9",
+                    "surface-container": "#e5e9eb",
+                    "surface-variant": "#d9dde0",
+                    "surface-dim": "#d0d5d8",
+                    "on-background": "#2c2f31",
+                    "surface-tint": "#006575",
+                    "tertiary-fixed-dim": "#ff75a2",
+                    "outline": "#747779",
+                    "on-surface-variant": "#595c5e",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#b31b25",
+                    "surface-container-highest": "#d9dde0",
+                    "on-tertiary-fixed": "#380017",
+                    "on-tertiary-fixed-variant": "#760038",
+                    "surface-container-low": "#eef1f3",
+                    "on-surface": "#2c2f31",
+                    "on-primary-container": "#004d5a",
+                    "error-dim": "#9f0519",
+                    "outline-variant": "#abadaf",
+                    "primary": "#006575",
+                    "primary-fixed": "#54e0fd",
+                    "primary-dim": "#005866",
+                    "tertiary-dim": "#971b4e",
+                    "error-container": "#fb5151",
+                    "on-tertiary": "#ffeff1",
+                    "surface-container-high": "#dfe3e6",
+                    "on-secondary-fixed-variant": "#591bdc",
+                    "on-primary": "#dcf7ff",
+                    "on-secondary-fixed": "#3b00a0",
+                    "inverse-primary": "#54e0fd",
+                    "tertiary": "#a7295a",
+                    "on-tertiary-container": "#66002f",
+                    "primary-fixed-dim": "#40d2ee",
+                    "on-primary-fixed-variant": "#005765",
+                    "on-secondary-container": "#5000d2",
+                    "secondary-container": "#d8caff",
+                    "on-error-container": "#570008",
+                    "primary-container": "#54e0fd",
+                    "secondary-dim": "#5819db"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px",
+                    "2xl": "1.5rem",
+                    "3xl": "2rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Manrope"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+        }
+        .gradient-border-airy {
+            position: relative;
+            background-clip: padding-box;
+            border: 1px solid transparent;
+        }
+        .gradient-border-airy::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            z-index: -1;
+            margin: -1px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(84, 224, 253, 0.4), rgba(101, 47, 231, 0.2), rgba(84, 224, 253, 0.4));
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .luminous-glow {
+            filter: blur(120px);
+            opacity: 0.4;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container min-h-screen overflow-x-hidden">
+<!-- Luminous Lab Background Elements -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+<div class="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] rounded-full bg-primary-fixed luminous-glow"></div>
+<div class="absolute top-[40%] -right-[15%] w-[50%] h-[50%] rounded-full bg-secondary-fixed luminous-glow"></div>
+<div class="absolute bottom-[-10%] left-[20%] w-[40%] h-[40%] rounded-full bg-inverse-primary luminous-glow"></div>
+</div>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-6 py-3 rounded-full mt-6 mx-auto max-w-2xl bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(0,229,255,0.1)] gradient-border-airy">
+<div class="text-lg font-bold text-slate-900 dark:text-white font-['Space_Grotesk'] tracking-tight">Andrei Lupu</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-cyan-600 dark:text-cyan-400 font-semibold font-['Space_Grotesk'] tracking-tight transition-colors duration-300" href="#">Work</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-cyan-500 transition-colors duration-300 font-['Space_Grotesk'] tracking-tight" href="#">Writing</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-cyan-500 transition-colors duration-300 font-['Space_Grotesk'] tracking-tight" href="#">Stack</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-cyan-500 transition-colors duration-300 font-['Space_Grotesk'] tracking-tight" href="#">About</a>
+</nav>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-cyan-600 hover:bg-white/50 transition-all active:scale-90">
+<span class="material-symbols-outlined">light_mode</span>
+</button>
+</header>
+<main class="relative pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto">
+<!-- Hero Section -->
+<section class="mb-32 flex flex-col items-start gap-8">
+<div class="flex flex-col gap-4 max-w-4xl">
+<div class="inline-flex items-center px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-['Inter'] font-semibold tracking-wider uppercase">
+                    Available for collaborations
+                </div>
+<h1 class="text-5xl md:text-8xl font-['Space_Grotesk'] font-bold text-on-surface leading-[1.05] tracking-tight -ml-1">
+                    Hi, I'm Andrei. <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Backend Dev, WP Expert, AI Explorer.</span>
+</h1>
+</div>
+<p class="text-xl md:text-2xl text-on-surface-variant font-['Manrope'] max-w-2xl leading-relaxed">
+                Building digital experiences where engineering precision meets creative exploration. I focus on high-performance WordPress stacks and modern backend architectures.
+            </p>
+<div class="flex gap-4">
+<button class="px-8 py-4 bg-gradient-to-r from-primary to-primary-dim text-on-primary rounded-2xl font-['Inter'] font-bold text-lg hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-95">
+                    View My Stack
+                </button>
+<button class="px-8 py-4 bg-surface-container-highest text-on-surface rounded-2xl font-['Inter'] font-bold text-lg hover:bg-surface-variant transition-all active:scale-95">
+                    Get in Touch
+                </button>
+</div>
+</section>
+<!-- Featured Post: Large Glass Card -->
+<section class="mb-32">
+<div class="group relative">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-3xl blur-2xl transition duration-1000 group-hover:duration-200 group-hover:opacity-100 opacity-50"></div>
+<div class="relative glass-panel rounded-3xl p-8 md:p-12 flex flex-col md:flex-row gap-12 items-center overflow-hidden gradient-border-airy">
+<div class="w-full md:w-1/2 flex flex-col gap-6 order-2 md:order-1">
+<div class="flex items-center gap-4">
+<span class="text-xs font-bold font-['Inter'] uppercase tracking-widest text-primary">Featured Article</span>
+<span class="h-px w-8 bg-outline-variant/30"></span>
+<span class="text-xs font-medium font-['Inter'] text-on-surface-variant">12 min read</span>
+</div>
+<h2 class="text-3xl md:text-5xl font-['Space_Grotesk'] font-bold text-on-surface tracking-tight leading-tight">
+                            The Architecture of a Modern WordPress Stack
+                        </h2>
+<p class="text-lg text-on-surface-variant font-['Manrope'] leading-relaxed">
+                            How we scaled headless WordPress using GraphQL and Next.js to handle over 1M monthly visitors without breaking the bank or the server.
+                        </p>
+<a class="inline-flex items-center gap-2 text-primary font-bold font-['Inter'] group/link" href="#">
+                            Read the full story 
+                            <span class="material-symbols-outlined transform group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="w-full md:w-1/2 h-[300px] md:h-[450px] rounded-2xl overflow-hidden order-1 md:order-2">
+<img alt="Code on screen" class="w-full h-full object-cover grayscale transition duration-700 group-hover:grayscale-0 group-hover:scale-105" data-alt="abstract close-up of high-quality computer code on a high-resolution monitor with neon cyan and purple ambient lighting reflecting on glass" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDybbRq0JTCMd-9MMf55Kv0fMEY2cYORrI4WT6CgI0iKJYcJ3VnWpyXk0tYXkD6tN8J1iqMyZGNAzF3M15WK8nLcGzXCdiB43nKtW_XBGF55QG7Sjd_RnXTVc2hqMgZgm_OZ4cRhfld26cAztIXhBlRIK52A2u-kRNWo5p1-qyrilLoy_MM5IK3kfqTopNq1400slhY3KNM5TF53H2MwEIrY3SRtNmUrf3tqd93ITcPNCMAYOuYTaEflA4-giis-PoIpGRU0EatEI94"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Posts Grid -->
+<section class="mb-32">
+<div class="flex justify-between items-end mb-12">
+<h3 class="text-3xl md:text-4xl font-['Space_Grotesk'] font-bold text-on-surface tracking-tight">Recent Insights</h3>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-semibold" href="#">View Archive</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Post 1 -->
+<div class="group flex flex-col gap-6 glass-panel p-6 rounded-3xl hover:bg-white/90 transition-all duration-500 gradient-border-airy">
+<div class="aspect-video rounded-2xl overflow-hidden">
+<img alt="AI exploration" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="stylized 3D rendering of complex crystalline structures glowing with soft cyan light in a white minimalist laboratory environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmUdbqKN5n4E4U6sJ1tMeE3RWDbRUOVzDLLud8IqaMFoEDTsvu-Cilpp_N43gHH_GazwkT-NqwJvPZVtsqJGVf86U83abAm2Prl7PZs8OT9bsSGQS7VsTV1YtmRY1D8MreAPYY6GJu8NZ0NFkmcAjwg_2aAcjmF50oipTXJwxcxJV7Nvzp-0oGWoNwcNV1enfXuf2zcbYQakWArTZVx6TjWeT-T8mdIYLLluHgPkNQhxu0by_i1-zCxj5wUz_qy1Bw_jNamN0S519E"/>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-full uppercase tracking-tighter">AI</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-tighter">Exploration</span>
+</div>
+<h4 class="text-2xl font-['Space_Grotesk'] font-bold text-on-surface leading-snug group-hover:text-primary transition-colors">
+                            The Ghost in the Machine: Prompt Engineering for Devs
+                        </h4>
+<p class="text-on-surface-variant text-sm line-clamp-3">
+                            Going beyond the basics. How to structure complex prompts that actually output maintainable React components and SQL schemas.
+                        </p>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between">
+<span class="text-xs font-['Inter'] text-outline">Oct 24, 2024</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">trending_flat</span>
+</div>
+</div>
+<!-- Post 2 -->
+<div class="group flex flex-col gap-6 glass-panel p-6 rounded-3xl hover:bg-white/90 transition-all duration-500 gradient-border-airy">
+<div class="aspect-video rounded-2xl overflow-hidden">
+<img alt="Server infrastructure" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="highly detailed server rack in a bright clean data center with glowing blue status indicators and a sense of infinite technological depth" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDh7u71z6AGxQOQsKnSifFc-PrBnC5-LFrEB1yy5-9qrXAfygiREqXwzUP8uZ7tV49wEb1wyX3hq3cR-FzdVXd2KEAAcKYPFOKpS6IGQHkVn8f8NmKAjmx4ve3_uA6HM8c3PPmxLQumEjfzl6CjckmF8zvlCxYgLDwjhecLFLd_m6FLbV7WowsoCHXJoOOUrbI6FkfaKB_nZ4kYr0aLyIIwEYPAP6zTFrcxOuO2gtm7jidY_PK9lz2VUqINc6aPkYAMkgJegj2P_mWH"/>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container text-[10px] font-bold rounded-full uppercase tracking-tighter">Backend</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-tighter">Performance</span>
+</div>
+<h4 class="text-2xl font-['Space_Grotesk'] font-bold text-on-surface leading-snug group-hover:text-primary transition-colors">
+                            Zero-Downtime PHP Deployments with Docker
+                        </h4>
+<p class="text-on-surface-variant text-sm line-clamp-3">
+                            A deep dive into orchestration. Blue-green strategies for WordPress environments using simple Docker Compose setups.
+                        </p>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between">
+<span class="text-xs font-['Inter'] text-outline">Oct 18, 2024</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">trending_flat</span>
+</div>
+</div>
+<!-- Post 3 -->
+<div class="group flex flex-col gap-6 glass-panel p-6 rounded-3xl hover:bg-white/90 transition-all duration-500 gradient-border-airy">
+<div class="aspect-video rounded-2xl overflow-hidden">
+<img alt="Design system" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="abstract artistic background of flowing translucent liquid ribbons in shades of white, silver, and pale cyan with soft depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMuMcRzIr5t2o9MKx_n0dEkxNubvzyMkx6Ybofl5rgIjGRqJ7aO5faMw5-qHBGTVBMGSpfPrvL5zKmiqwYwQ-xGiAbS_rNIBxiAPC0YP9ddx2w9wM3jm_kxkdFuVwqi-Sgz0vwT4yBBLQDlAKHNYmTbg2fDZ1mfMJ_P3myumzsV8HKXizoYBej5yIOvu0J89MHrw6YmwUxJDdNY9hzohbyxyfAB75ncIn0rd4rj_Ns5aM64N8dJOAX-TmUB9L6FVe8eYVoUGwyEWRT"/>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container text-[10px] font-bold rounded-full uppercase tracking-tighter">UI/UX</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-tighter">Personal</span>
+</div>
+<h4 class="text-2xl font-['Space_Grotesk'] font-bold text-on-surface leading-snug group-hover:text-primary transition-colors">
+                            The Luminous Lab: Crafting My Digital Identity
+                        </h4>
+<p class="text-on-surface-variant text-sm line-clamp-3">
+                            The design philosophy behind this very blog. Why I chose glassmorphism and the 'no-border' rule for a technical blog.
+                        </p>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between">
+<span class="text-xs font-['Inter'] text-outline">Oct 12, 2024</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">trending_flat</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter / Lab Update -->
+<section class="relative p-12 rounded-[3rem] bg-surface-container-low overflow-hidden gradient-border-airy">
+<div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent pointer-events-none"></div>
+<div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-12">
+<div class="flex flex-col gap-4 max-w-xl text-center md:text-left">
+<h3 class="text-3xl font-['Space_Grotesk'] font-bold">Join the Lab</h3>
+<p class="text-on-surface-variant leading-relaxed">
+                        Weekly insights on backend development, WordPress scalability, and AI experiments. No spam, just technical depth.
+                    </p>
+</div>
+<div class="flex flex-col sm:flex-row gap-3 w-full max-w-md">
+<input class="flex-1 px-6 py-4 rounded-2xl bg-surface-container-lowest border-none focus:ring-2 focus:ring-primary/20 text-on-surface font-['Manrope'] placeholder:text-outline-variant" placeholder="Enter your email" type="email"/>
+<button class="px-8 py-4 bg-primary text-on-primary rounded-2xl font-bold transition-transform active:scale-95 shadow-lg shadow-primary/10">Subscribe</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 flex flex-col md:flex-row justify-between items-center px-8 max-w-7xl mx-auto font-['Manrope'] text-sm tracking-wide text-slate-400">
+<div class="mb-6 md:mb-0">
+            © 2024 Andrei Lupu • Built with Light
+        </div>
+<div class="flex gap-8">
+<a class="hover:text-slate-900 dark:hover:text-white underline-offset-4 hover:underline transition-opacity opacity-80 hover:opacity-100" href="#">GitHub</a>
+<a class="hover:text-slate-900 dark:hover:text-white underline-offset-4 hover:underline transition-opacity opacity-80 hover:opacity-100" href="#">LinkedIn</a>
+<a class="hover:text-slate-900 dark:hover:text-white underline-offset-4 hover:underline transition-opacity opacity-80 hover:opacity-100" href="#">RSS</a>
+</div>
+</footer>
+</body></html>
