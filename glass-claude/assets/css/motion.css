@@ -97,10 +97,17 @@
 	opacity: 1;
 }
 
+/* The blobs fade out as the canvas fades in, so the background never dips. */
+body::before,
+body::after,
+.wp-site-blocks::before {
+	transition: opacity 1.2s ease;
+}
+
 .has-aurora body::before,
 .has-aurora body::after,
 .has-aurora .wp-site-blocks::before {
-	display: none;
+	opacity: 0;
 }
 
 /* --------------------------------------------------------------------------

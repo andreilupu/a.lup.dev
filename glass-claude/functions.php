@@ -159,6 +159,15 @@ function glass_motion_critical_css() {
 
 	$ease = 'cubic-bezier(.2,.7,.2,1)';
 
+	// Arriving through a page-to-page view transition, the transition is the
+	// motion. Playing the entrance underneath it makes the header and hero
+	// blink, so mark the document before its first frame and skip it.
+	echo '<script>addEventListener("pagereveal",function(e){' .
+		'if(e.viewTransition)document.documentElement.classList.add("via-transition")' .
+	'})</script>';
+
+	$fresh = 'html:not(.via-transition) ';
+
 	echo '<style id="glass-motion-critical">' .
 		// Each word of the title sits in a clipping box and swings up into it.
 		'.glass-word{display:inline-block;clip-path:inset(-.2em -.1em -.18em -.1em)}' .
@@ -178,15 +187,15 @@ function glass_motion_critical_css() {
 			'@keyframes glass-slide{from{transform:translateY(18px)}}' .
 			'@keyframes glass-drop{from{opacity:0;transform:translateY(-14px)}}' .
 			'@keyframes glass-word{from{transform:translateY(130%) rotate(7deg)}}' .
-			'.site-header-pill{animation:glass-drop .6s ' . $ease . ' backwards}' .
-			'.hero-badge,.hero-buttons{animation:glass-rise .7s ' . $ease . ' backwards}' .
-			'.hero-buttons{animation-delay:.24s}' .
+			$fresh . '.site-header-pill{animation:glass-drop .6s ' . $ease . ' backwards}' .
+			$fresh . '.hero-badge,' . $fresh . '.hero-buttons{animation:glass-rise .7s ' . $ease . ' backwards}' .
+			$fresh . '.hero-buttons{animation-delay:.24s}' .
 			// The title's words start out of sight, so the browser needs other
 			// real content at first paint to count as the largest element.
 			// The paragraph therefore slides in but never starts transparent:
 			// fading it in cost 0.86s of Largest Contentful Paint on a phone.
-			'.hero-subtitle{animation:glass-slide .7s ' . $ease . ' .12s backwards}' .
-			'.glass-word-inner{transform-origin:0 100%;' .
+			$fresh . '.hero-subtitle{animation:glass-slide .7s ' . $ease . ' .12s backwards}' .
+			$fresh . '.glass-word-inner{transform-origin:0 100%;' .
 				'animation:glass-word .9s cubic-bezier(.16,.9,.2,1) backwards;' .
 				'animation-delay:calc(var(--i,0)*60ms)}' .
 		'}' .
