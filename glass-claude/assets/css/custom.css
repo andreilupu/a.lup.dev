@@ -1255,20 +1255,65 @@ body.no-feature-image .single-post-image {
 	line-height: 1.8;
 }
 
-/* A soft veil behind the article text, so the background glow does not run
-   under the words. The shadow has the veil's colour and no offset: it feathers
-   the edges so the veil reads as a haze, not a box. */
-.single-post-main .entry-content,
-.page-main .entry-content {
-	--glass-veil: color-mix(in srgb, var(--glass-bg) 62%, transparent);
+/* A soft veil behind the whole article column (title, image, text, links to
+   the next essays and comments), so the background glow does not run under
+   the words. */
+.single-post-main,
+.page-main {
+	--glass-veil: color-mix(in srgb, var(--glass-bg) 90%, transparent);
+	position: relative;
+	isolation: isolate;
+}
+
+html[data-theme="light"] .single-post-main,
+html[data-theme="light"] .page-main {
+	--glass-veil: rgba(255, 255, 255, 0.86);
+}
+
+/* Fallback shape: a rounded box with a wide feather. */
+.single-post-main::before,
+.page-main::before {
+	content: "";
+	position: absolute;
+	inset: 8rem 0 2rem;
+	z-index: -1;
+	border-radius: 2rem;
 	background-color: var(--glass-veil);
-	box-shadow: 0 0 50px 31px var(--glass-veil);
+	box-shadow: 0 0 120px 80px var(--glass-veil);
+	pointer-events: none;
 	transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-html[data-theme="light"] .single-post-main .entry-content,
-html[data-theme="light"] .page-main .entry-content {
-	--glass-veil: rgba(255, 255, 255, 0.5);
+/* Preferred shape: a cloud. The veil is one flat colour; a mask decides where
+   it shows. The mask is solid over the column and fades out sideways, and
+   six soft blobs, repeating down the page at different intervals so they
+   never line up, push that fading edge in and out. Every blob has to fade
+   to nothing inside its own tile and inside the box, or it shows as a cut. A last layer fades the
+   top and bottom. */
+@supports (mask-composite: intersect) {
+	.single-post-main::before,
+	.page-main::before {
+		--edge: 200px;
+		--blob: #000 0, rgba(0, 0, 0, 0.75) 30%, rgba(0, 0, 0, 0.3) 52%, transparent 70%;
+		inset: -2rem calc(var(--edge) * -1) -3rem;
+		border-radius: 0;
+		box-shadow: none;
+		mask-image:
+			linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.35) 70px, #000 180px, #000 calc(100% - 180px), rgba(0, 0, 0, 0.35) calc(100% - 70px), transparent 100%),
+			radial-gradient(ellipse 170px 230px at 130px 220px, var(--blob)),
+			radial-gradient(ellipse 130px 170px at 100px 520px, var(--blob)),
+			radial-gradient(ellipse 180px 280px at 140px 320px, var(--blob)),
+			radial-gradient(ellipse 170px 240px at calc(100% - 130px) 420px, var(--blob)),
+			radial-gradient(ellipse 130px 180px at calc(100% - 100px) 250px, var(--blob)),
+			radial-gradient(ellipse 180px 290px at calc(100% - 140px) 700px, var(--blob)),
+			linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.12) 22%, rgba(0, 0, 0, 0.45) 50%, rgba(0, 0, 0, 0.85) 78%, #000 100%),
+			linear-gradient(to left, transparent 0, rgba(0, 0, 0, 0.12) 22%, rgba(0, 0, 0, 0.45) 50%, rgba(0, 0, 0, 0.85) 78%, #000 100%),
+			linear-gradient(#000, #000);
+		mask-size: 100% 100%, 100% 760px, 100% 1090px, 100% 1370px, 100% 830px, 100% 1150px, 100% 1490px, var(--edge) 100%, var(--edge) 100%, calc(100% - var(--edge) * 2) 100%;
+		mask-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, left, right, center;
+		mask-repeat: no-repeat, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, no-repeat, no-repeat, no-repeat;
+		mask-composite: intersect, add, add, add, add, add, add, add, add, add;
+	}
 }
 
 .single-post-main .wp-block-post-content h2 {
