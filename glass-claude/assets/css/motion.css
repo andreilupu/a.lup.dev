@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Motion. Front end only: the editor must show blocks at rest.
+
+   Rules of the house:
+     - animate transform and opacity only, so the compositor does the work
+     - everything that moves by itself sits behind prefers-reduced-motion
+     - the entrance of the hero is not here: it is printed inline in <head>
+       (see glass_motion_critical_css), because this file may load late and
+       an entrance that starts after the content is visible would flash
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+	/* ----------------------------------------------------------------------
+	   Scroll-driven motion. No script and no observer: the scroll position
+	   is the timeline. Browsers without it show everything at rest.
+	   ---------------------------------------------------------------------- */
+
+	@supports (animation-timeline: view()) {
+
+		/* Section headings rise as they enter. */
+		@keyframes glass-reveal {
+			from { opacity: 0; transform: translateY(32px) scale(0.98); }
+		}
+
+		.section-heading {
+			animation: glass-reveal linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 45%;
+		}
+
+		/* The hero recedes as it leaves. */
+		@keyframes glass-recede {
+			to { opacity: 0; transform: translateY(-6vh) scale(0.9); }
+		}
+
+		.hero-section {
+			transform-origin: 30% 100%;
+			animation: glass-recede linear both;
+			animation-timeline: view();
+			animation-range: exit 10% exit 90%;
+		}
+
+		/* Cards unfold up out of the page as they arrive. */
+		@keyframes glass-unfold {
+			from {
+				opacity: 0;
+				transform: perspective(1200px) translate3d(var(--glass-from-x, 0), 90px, 0) rotateX(32deg) scale(0.88);
+			}
+		}
+
+		.featured-post-card,
+		.recent-posts-grid > li {
+			transform-origin: 50% 100%;
+			animation: glass-unfold linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 65%;
+		}
+
+		/* The outer cards sweep in from the sides and land in sequence. */
+		.recent-posts-grid > li:nth-child(1) { --glass-from-x: -70px; animation-range: entry 0% entry 60%; }
+		.recent-posts-grid > li:nth-child(2) { animation-range: entry 10% entry 75%; }
+		.recent-posts-grid > li:nth-child(3) { --glass-from-x: 70px; animation-range: entry 20% entry 90%; }
+
+		/* The header pill tightens over the first 160px of scroll. */
+		@keyframes glass-condense {
+			to { transform: scale(0.92) translateY(-6px); }
+		}
+
+		.site-header-fixed {
+			transform-origin: 50% 0;
+			animation: glass-condense linear both;
+			animation-timeline: scroll(root);
+			animation-range: 0 160px;
+		}
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Aurora: a WebGL canvas that takes over from the three glow blobs once
+   motion.js has it running. Without WebGL, or on a machine that would draw
+   it on the CPU, the class is never set and the blobs stay.
+   -------------------------------------------------------------------------- */
+
+.glass-aurora {
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	z-index: -1;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 1.2s ease;
+}
+
+.has-aurora .glass-aurora {
+	opacity: 1;
+}
+
+.has-aurora body::before,
+.has-aurora body::after,
+.has-aurora .wp-site-blocks::before {
+	display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Pointer effects. Mouse only; motion.js feeds the positions.
+   -------------------------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+
+	/* A soft light follows the pointer across a card. It repaints that one
+	   card, and only while the pointer moves over it. */
+	.post-card::after,
+	.featured-post-card::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		pointer-events: none;
+		background: radial-gradient(
+			320px circle at var(--glass-x, 50%) var(--glass-y, 50%),
+			rgba(129, 236, 255, 0.14),
+			transparent 65%
+		);
+		opacity: 0;
+		transition: opacity 0.35s ease;
+	}
+
+	.post-card:hover::after,
+	.featured-post-card:hover::after {
+		opacity: 1;
+	}
+
+	/* The hero buttons lean toward a nearby pointer. */
+	.hero-buttons .wp-block-button {
+		transform: translate(var(--glass-pull-x, 0px), var(--glass-pull-y, 0px));
+		transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+}

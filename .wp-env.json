@@ -1,0 +1,10 @@
+{
+	"core": null,
+	"themes": [ "./glass-claude" ],
+	"port": 3333,
+	"testsPort": 3334,
+	"config": {
+		"WP_DEBUG": true,
+		"WP_DEBUG_LOG": true
+	}
+}

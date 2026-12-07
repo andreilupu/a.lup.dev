@@ -120,3 +120,141 @@ function glass_responsive_featured_image( $block_content, $block ) {
 	return $block_content;
 }
 add_filter( 'render_block_core/post-featured-image', 'glass_responsive_featured_image', 10, 2 );
+
+/*
+ * Motion
+ *
+ * Three pieces: a stylesheet and a script module for everything that can load
+ * late, a small inline style for the hero entrance, and a filter that wraps
+ * the words of the hero title so they can be animated one by one.
+ */
+
+// Front end only: in the editor, blocks should sit still.
+function glass_enqueue_motion() {
+	$version = wp_get_theme()->get( 'Version' );
+
+	wp_enqueue_style(
+		'glass-motion',
+		get_template_directory_uri() . '/assets/css/motion.css',
+		array( 'glass-custom' ),
+		$version
+	);
+
+	wp_enqueue_script_module(
+		'@glass/motion',
+		get_template_directory_uri() . '/assets/js/motion.js',
+		array(),
+		$version
+	);
+}
+add_action( 'wp_enqueue_scripts', 'glass_enqueue_motion' );
+
+// The hero entrance has to be in the document itself. Stylesheets can arrive
+// after the first paint (Jetpack Boost defers them), and an entrance that
+// starts then would hide content the visitor is already reading.
+function glass_motion_critical_css() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+
+	$ease = 'cubic-bezier(.2,.7,.2,1)';
+
+	echo '<style id="glass-motion-critical">' .
+		// Each word of the title sits in a clipping box and swings up into it.
+		'.glass-word{display:inline-block;clip-path:inset(-.2em -.1em -.18em -.1em)}' .
+		'.glass-word-inner{display:inline-block}' .
+		// The gradient ran along the whole phrase. Wrapped words are painted
+		// separately, so each one carries its own slice: --a and --b are how
+		// far along the phrase the word starts and ends.
+		'.gradient-text:has(.glass-word){background:none}' .
+		'.gradient-text .glass-word-inner{-webkit-text-fill-color:var(--glass-primary)}' .
+		'@supports (color:color-mix(in srgb,red,blue)){.gradient-text .glass-word-inner{' .
+			'background-image:linear-gradient(to right,' .
+				'color-mix(in srgb,var(--glass-secondary) calc(var(--a)*100%),var(--glass-primary)),' .
+				'color-mix(in srgb,var(--glass-secondary) calc(var(--b)*100%),var(--glass-primary)));' .
+			'-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}' .
+		'@media (prefers-reduced-motion:no-preference){' .
+			'@keyframes glass-rise{from{opacity:0;transform:translateY(18px)}}' .
+			'@keyframes glass-slide{from{transform:translateY(18px)}}' .
+			'@keyframes glass-drop{from{opacity:0;transform:translateY(-14px)}}' .
+			'@keyframes glass-word{from{transform:translateY(130%) rotate(7deg)}}' .
+			'.site-header-pill{animation:glass-drop .6s ' . $ease . ' backwards}' .
+			'.hero-badge,.hero-buttons{animation:glass-rise .7s ' . $ease . ' backwards}' .
+			'.hero-buttons{animation-delay:.24s}' .
+			// The title's words start out of sight, so the browser needs other
+			// real content at first paint to count as the largest element.
+			// The paragraph therefore slides in but never starts transparent:
+			// fading it in cost 0.86s of Largest Contentful Paint on a phone.
+			'.hero-subtitle{animation:glass-slide .7s ' . $ease . ' .12s backwards}' .
+			'.glass-word-inner{transform-origin:0 100%;' .
+				'animation:glass-word .9s cubic-bezier(.16,.9,.2,1) backwards;' .
+				'animation-delay:calc(var(--i,0)*60ms)}' .
+		'}' .
+	'</style>' . "\n";
+}
+add_action( 'wp_head', 'glass_motion_critical_css', 3 );
+
+// Wrap every word of the hero title:
+// <span class="glass-word"><span class="glass-word-inner" style="--i:0">Hi,</span></span>
+// Done here rather than in script so the title never waits for JavaScript.
+function glass_split_hero_title( $block_content, $block ) {
+	$class = $block['attrs']['className'] ?? '';
+	if ( is_admin() || is_feed() || ! str_contains( $class, 'hero-title' ) ) {
+		return $block_content;
+	}
+
+	$parts = preg_split( '/(<[^>]+>)/', $block_content, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
+	if ( ! $parts ) {
+		return $block_content;
+	}
+
+	$is_tag            = static fn( $part ) => '<' === $part[0];
+	$opens_gradient    = static fn( $part ) => (bool) preg_match( '/^<span\b[^>]*\bgradient-text\b/', $part );
+	$length_of         = static fn( $word ) => mb_strlen( html_entity_decode( $word, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+	$words_of          = static fn( $text ) => preg_split( '/(\s+)/', $text, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
+
+	// First pass: how long is the gradient phrase, counting one space between words?
+	$gradient_length = 0;
+	$in_gradient     = false;
+	foreach ( $parts as $part ) {
+		if ( $is_tag( $part ) ) {
+			$in_gradient = $opens_gradient( $part ) || ( $in_gradient && '</span>' !== $part );
+			continue;
+		}
+		if ( $in_gradient ) {
+			foreach ( $words_of( $part ) as $word ) {
+				$gradient_length += '' === trim( $word ) ? 0 : $length_of( $word ) + 1;
+			}
+		}
+	}
+	$gradient_length = max( 1, $gradient_length - 1 );
+
+	// Second pass: wrap.
+	$output      = '';
+	$index       = 0;
+	$position    = 0;
+	$in_gradient = false;
+	foreach ( $parts as $part ) {
+		if ( $is_tag( $part ) ) {
+			$in_gradient = $opens_gradient( $part ) || ( $in_gradient && '</span>' !== $part );
+			$output     .= $part;
+			continue;
+		}
+		foreach ( $words_of( $part ) as $word ) {
+			if ( '' === trim( $word ) ) {
+				$output .= $word;
+				continue;
+			}
+			$style = '--i:' . $index++;
+			if ( $in_gradient ) {
+				$length   = $length_of( $word );
+				$style   .= sprintf( ';--a:%.3F;--b:%.3F', $position / $gradient_length, ( $position + $length ) / $gradient_length );
+				$position += $length + 1;
+			}
+			$output .= '<span class="glass-word"><span class="glass-word-inner" style="' . $style . '">' . $word . '</span></span>';
+		}
+	}
+
+	return $output;
+}
+add_filter( 'render_block_core/heading', 'glass_split_hero_title', 10, 2 );
