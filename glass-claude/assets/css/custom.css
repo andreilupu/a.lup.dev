@@ -1468,35 +1468,73 @@ pre.wp-block-preformatted {
 
 /* Comments */
 .single-comments {
-	margin-top: 2rem;
+	--comment-accent: color-mix(in srgb, var(--glass-primary) 40%, transparent);
+	--comment-surface: color-mix(in srgb, var(--glass-surface-container) 72%, transparent);
+	margin-top: 4rem;
+	padding-top: 3rem;
+	border-top: 1px solid var(--glass-border-subtle);
 }
 
 .single-comments .wp-block-comments-title {
 	font-family: var(--glass-font-headline);
 	font-size: 1.5rem;
 	font-weight: 700;
-	margin-bottom: 2.5rem;
+	margin-bottom: 2rem;
+}
+
+/* The thread. Replies hang off a line that starts under the parent's avatar
+   and fades out, instead of each reply being a box inside a box. */
+.wp-block-comment-template,
+.wp-block-comment-template ol {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.wp-block-comment-template ol {
+	margin-left: 2.75rem;
+	padding-left: 1.5rem;
+	border-left: 2px solid;
+	border-image: linear-gradient(to bottom, var(--comment-accent), transparent) 1;
 }
 
 .comment-item {
 	gap: 1rem;
-	padding: 1.5rem;
-	border-radius: 1rem;
-	background: var(--glass-surface-low);
+	padding: 1.25rem 1.5rem;
+	border-radius: 1.25rem;
+	background: var(--comment-surface);
 	border: 1px solid var(--glass-border-subtle);
-	margin-bottom: 1.5rem;
+	margin-bottom: 1rem;
 	align-items: flex-start;
+	transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.comment-item:hover {
+	border-color: var(--comment-accent);
+}
+
+/* A comment opened from a link to it. */
+@keyframes glass-comment-ping {
+	from { box-shadow: 0 0 0 0 var(--comment-accent); }
+	to { box-shadow: 0 0 0 18px transparent; }
+}
+
+.wp-block-comment-template li:target > .comment-item {
+	border-color: var(--glass-primary);
+	animation: glass-comment-ping 1.2s ease-out 2;
 }
 
 .comment-item .wp-block-avatar {
 	flex-shrink: 0;
-	margin-top: 0.125rem;
 }
 
 .comment-item .wp-block-avatar img {
+	display: block;
 	border-radius: 50%;
-	width: 2.5rem;
-	height: 2.5rem;
+	width: 2.75rem;
+	height: 2.75rem;
+	/* A ring with a gap: page colour first, then the accent. */
+	box-shadow: 0 0 0 2px var(--glass-bg), 0 0 0 3.5px var(--comment-accent);
 }
 
 /* Comment body — name + date inline, then content */
@@ -1506,9 +1544,19 @@ pre.wp-block-preformatted {
 }
 
 .comment-item .wp-block-comment-author-name {
-	font-weight: 600;
-	font-size: 0.875rem;
+	font-family: var(--glass-font-headline);
+	font-weight: 700;
+	font-size: 0.9375rem;
 	display: inline;
+}
+
+.comment-item .wp-block-comment-author-name a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.comment-item .wp-block-comment-author-name a:hover {
+	color: var(--glass-primary);
 }
 
 .comment-item .wp-block-comment-date {
@@ -1526,7 +1574,7 @@ pre.wp-block-preformatted {
 .comment-item .wp-block-comment-content {
 	font-size: 0.9375rem;
 	color: var(--glass-on-surface);
-	line-height: 1.6;
+	line-height: 1.65;
 	margin-top: 0.5rem;
 }
 
@@ -1534,11 +1582,44 @@ pre.wp-block-preformatted {
 	margin: 0;
 }
 
+.comment-item .wp-block-comment-content p + p {
+	margin-top: 0.75em;
+}
+
+/* The post's author: an accent edge and a small badge after the name. */
+.bypostauthor > .comment-item {
+	border-color: var(--comment-accent);
+	background:
+		linear-gradient(135deg, color-mix(in srgb, var(--glass-primary) 9%, transparent), transparent 55%),
+		var(--comment-surface);
+}
+
+.bypostauthor > .comment-item .wp-block-comment-author-name::after {
+	content: "Author";
+	margin-left: 0.5rem;
+	padding: 0.15rem 0.5rem;
+	border-radius: 9999px;
+	background: color-mix(in srgb, var(--glass-primary) 16%, transparent);
+	color: var(--glass-primary);
+	font-family: var(--glass-font-label);
+	font-size: 0.625rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	vertical-align: 0.1em;
+}
+
 .comment-item .wp-block-comment-reply-link {
-	margin-top: 0.5rem;
+	margin-top: 0.75rem;
 }
 
 .comment-item .wp-block-comment-reply-link a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.3rem 0.8rem;
+	border: 1px solid var(--comment-accent);
+	border-radius: 9999px;
 	font-family: var(--glass-font-label);
 	font-size: 0.6875rem;
 	font-weight: 700;
@@ -1546,48 +1627,159 @@ pre.wp-block-preformatted {
 	letter-spacing: 0.1em;
 	color: var(--glass-primary);
 	text-decoration: none;
+	transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Comment form */
+.comment-item .wp-block-comment-reply-link a::before {
+	content: "\21B5";
+	font-size: 0.875rem;
+	line-height: 1;
+}
+
+.comment-item .wp-block-comment-reply-link a:hover {
+	background: var(--glass-primary);
+	color: var(--glass-on-primary);
+}
+
+/* Comment form: a card of its own, two columns for name and email. */
+.wp-block-post-comments-form.comment-respond {
+	margin-top: 2.5rem;
+	padding: 2rem;
+	border-radius: 1.5rem;
+	background: var(--comment-surface);
+	border: 1px solid var(--glass-border-subtle);
+}
+
+/* Moved under a comment by "Reply". */
+.wp-block-comment-template .comment-respond {
+	margin: 0 0 1rem;
+}
+
+.comment-respond .comment-reply-title {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	margin: 0 0 0.5rem;
+	font-family: var(--glass-font-headline);
+	font-size: 1.375rem;
+	font-weight: 700;
+}
+
+.comment-respond .comment-reply-title small a {
+	font-family: var(--glass-font-label);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--glass-on-surface-variant);
+	text-decoration: none;
+}
+
+.comment-respond .comment-form {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1.25rem 1rem;
+}
+
+.comment-respond .comment-form > p {
+	grid-column: 1 / -1;
+	margin: 0;
+}
+
+.comment-respond .comment-form > .comment-form-author,
+.comment-respond .comment-form > .comment-form-email {
+	grid-column: auto;
+}
+
+.comment-respond .comment-form label {
+	display: block;
+	margin-bottom: 0.4rem;
+	font-family: var(--glass-font-label);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--glass-on-surface-variant);
+}
+
+.comment-respond .required {
+	color: var(--glass-primary);
+}
+
 .wp-block-post-comments-form textarea,
 .wp-block-post-comments-form input[type="text"],
 .wp-block-post-comments-form input[type="email"],
 .wp-block-post-comments-form input[type="url"] {
-	background: var(--glass-surface-low);
-	border: 1px solid var(--glass-border-subtle);
-	border-radius: 0.75rem;
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	background: color-mix(in srgb, var(--glass-bg) 60%, transparent);
+	border: 1px solid var(--glass-outline-variant);
+	border-radius: 0.875rem;
 	padding: 0.75rem 1rem;
 	color: var(--glass-on-surface);
 	font-family: var(--glass-font-body);
+	font-size: 1rem;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wp-block-post-comments-form textarea {
+	min-height: 9rem;
+	resize: vertical;
+	line-height: 1.6;
 }
 
 .wp-block-post-comments-form textarea:focus,
 .wp-block-post-comments-form input:focus {
 	outline: none;
 	border-color: var(--glass-primary);
-	box-shadow: 0 0 0 2px color-mix(in srgb, var(--glass-primary) 20%, transparent);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--glass-primary) 22%, transparent);
 }
 
 .wp-block-post-comments-form .form-submit input[type="submit"] {
-	background: var(--glass-surface-high);
-	color: var(--glass-on-surface);
+	background: var(--glass-primary);
+	color: var(--glass-on-primary);
 	border: none;
 	border-radius: 9999px;
-	padding: 0.75rem 2rem;
+	padding: 0.8rem 2.25rem;
 	font-family: var(--glass-font-label);
 	font-weight: 700;
 	font-size: 0.875rem;
 	cursor: pointer;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .wp-block-post-comments-form .form-submit input[type="submit"]:hover {
-	background: var(--glass-primary);
-	color: var(--glass-on-primary);
+	transform: translateY(-1px);
+	box-shadow: 0 8px 24px -8px var(--glass-primary);
 }
 
 .comment-notes,
-.comment-form-cookies-consent {
+.logged-in-as {
 	font-size: 0.875rem;
+	color: var(--glass-on-surface-variant);
+}
+
+.comment-respond .comment-form-cookies-consent {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.6rem;
+	font-size: 0.875rem;
+}
+
+.comment-respond .comment-form-cookies-consent input {
+	margin-top: 0.2rem;
+	accent-color: var(--glass-primary);
+}
+
+.comment-respond .comment-form-cookies-consent label {
+	margin: 0;
+	font-family: var(--glass-font-body);
+	font-size: inherit;
+	font-weight: inherit;
+	letter-spacing: normal;
+	text-transform: none;
 }
 
 /* ==========================================================================
@@ -2080,6 +2272,24 @@ pre.wp-block-preformatted {
 
 	.single-post-navigation .nav-next {
 		text-align: left;
+	}
+
+	.wp-block-comment-template ol {
+		margin-left: 0.75rem;
+		padding-left: 0.75rem;
+	}
+
+	.comment-item {
+		padding: 1rem;
+		gap: 0.75rem;
+	}
+
+	.wp-block-post-comments-form.comment-respond {
+		padding: 1.25rem;
+	}
+
+	.comment-respond .comment-form {
+		grid-template-columns: 1fr;
 	}
 
 	.page-main {

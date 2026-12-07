@@ -62,6 +62,14 @@
 		.recent-posts-grid > li:nth-child(2) { animation-range: entry 10% entry 75%; }
 		.recent-posts-grid > li:nth-child(3) { --glass-from-x: 70px; animation-range: entry 20% entry 90%; }
 
+		/* Comments and the reply form rise as they enter. */
+		.wp-block-comment-template li > .comment-item,
+		.wp-block-post-comments-form.comment-respond {
+			animation: glass-reveal linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 40%;
+		}
+
 		/* The header pill tightens over the first 160px of scroll. */
 		@keyframes glass-condense {
 			to { transform: scale(0.92) translateY(-6px); }
